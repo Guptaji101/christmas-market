@@ -3,6 +3,8 @@
 The website for the UC Foreign Students' Christmas Market at Ulsan College
 (Tuesday, December 8, 11:00–15:00, 2nd-floor Auditorium).
 
+**Live website:** https://uc-christmas-market.onrender.com
+
 Website by **Gupta Aman Kumar**.
 
 ## What it does
