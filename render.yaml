@@ -1,0 +1,14 @@
+# Render Blueprint: a free static site (no server, no sleeping).
+services:
+  - type: web
+    name: uc-christmas-market
+    runtime: static
+    buildCommand: echo "Static site - nothing to build"
+    staticPublishPath: ./public
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
