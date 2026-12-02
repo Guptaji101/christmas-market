@@ -418,10 +418,25 @@ html[lang="ne"] .panel-title { line-height: 1.4; }
   70% { box-shadow: 0 0 0 12px rgba(242, 181, 68, 0); }
   100% { box-shadow: 0 0 0 0 rgba(242, 181, 68, 0); }
 }
+/* Phones: the small top-bar button is replaced by a full-width, labelled
+   Gallery button right under the language bar (and the brand icon returns). */
+.gallery-jump-wrap { display: none; }
 @media (max-width: 640px) {
-  .topbar:has(.nav-link:not([hidden])) .brand { display: none; }
-  .nav-link { padding: 0; width: 44px; }
-  .nav-link-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .nav-link { display: none; }
+  .gallery-jump-wrap { display: block; padding: 10px 12px 0; background: var(--pine); }
+  .gallery-jump-wrap[hidden] { display: none; }
+  .gallery-jump {
+    display: flex; align-items: center; gap: 12px;
+    min-height: 52px; padding: 0 16px; border-radius: 16px;
+    border: 2px solid var(--cream); background: var(--red); color: var(--cream);
+    text-decoration: none; font-family: var(--font-ui); font-size: 16px; font-weight: 700; line-height: 1.25;
+    box-shadow: 0 0 0 0 rgba(242, 181, 68, .7);
+    animation: navCallout 1.8s ease-out 1s 3;
+    transition: transform .15s var(--ease), background-color .2s var(--ease);
+  }
+  .gallery-jump:active { transform: scale(.98); background: #D91C3A; }
+  .gallery-jump span { flex: 1; min-width: 0; }
+  .gallery-jump svg { width: 24px; height: 24px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 }
 
 /* ---------- Home page: past markets strip ---------- */

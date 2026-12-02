@@ -185,7 +185,7 @@ window.I18N = {
       follow: 'Follow me on Instagram',
       instaQr: 'QR code for Instagram @aman_gupta621',
     },
-    nav: { gallery: 'Gallery', home: 'Home' },
+    nav: { gallery: 'Gallery', home: 'Home', galleryLong: 'See photos from past markets' },
     past: {
       title: 'A peek at past markets',
       text: "Cookies, crafts and Christmas cheer from our past markets. See what's waiting for you!",
@@ -317,7 +317,7 @@ window.I18N = {
       follow: '인스타그램에서 팔로우해 주세요',
       instaQr: '인스타그램 @aman_gupta621 QR 코드',
     },
-    nav: { gallery: '갤러리', home: '홈' },
+    nav: { gallery: '갤러리', home: '홈', galleryLong: '지난 마켓 사진 보러 가기' },
     past: {
       title: '지난 마켓 미리 보기',
       text: '지난 마켓의 쿠키, 공예, 크리스마스 분위기를 구경해 보세요. 올해는 어떤 즐거움이 기다릴까요?',
@@ -449,7 +449,7 @@ window.I18N = {
       follow: 'Theo dõi mình trên Instagram',
       instaQr: 'Mã QR Instagram @aman_gupta621',
     },
-    nav: { gallery: 'Thư viện ảnh', home: 'Trang chủ' },
+    nav: { gallery: 'Thư viện ảnh', home: 'Trang chủ', galleryLong: 'Xem ảnh các phiên chợ trước' },
     past: {
       title: 'Nhìn lại các phiên chợ trước',
       text: 'Bánh quy, đồ thủ công và không khí Giáng Sinh từ các phiên chợ trước. Xem điều gì đang chờ bạn!',
@@ -581,7 +581,7 @@ window.I18N = {
       follow: 'मलाई इन्स्टाग्राममा फलो गर्नुहोस्',
       instaQr: 'इन्स्टाग्राम @aman_gupta621 को QR कोड',
     },
-    nav: { gallery: 'ग्यालेरी', home: 'गृहपृष्ठ' },
+    nav: { gallery: 'ग्यालेरी', home: 'गृहपृष्ठ', galleryLong: 'पुराना बजारका फोटो हेर्नुहोस्' },
     past: {
       title: 'पुराना बजारको झलक',
       text: 'पुराना बजारका कुकी, हस्तकला र क्रिसमसको रौनक हेर्नुहोस्। तपाईंलाई के पर्खिरहेको छ, हेर्नुहोस्!',
