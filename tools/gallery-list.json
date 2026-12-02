@@ -1,1 +1,130 @@
-[]
+[
+  {
+    "src": "album1/20240210-151508.jpg",
+    "name": "team-photo"
+  },
+  {
+    "src": "album1/20251124-144059.jpg",
+    "name": "cookie-tray"
+  },
+  {
+    "src": "album1/20251122-175528.jpg",
+    "name": "lobby-tree"
+  },
+  {
+    "src": "album2/20251202-013808.jpg",
+    "name": "funny-face-cookies"
+  },
+  {
+    "src": "album1/20251122-175447.jpg",
+    "name": "rainbow-tree-drawing"
+  },
+  {
+    "src": "album1/20251124-144132.jpg",
+    "name": "selling-table"
+  },
+  {
+    "src": "album1/20251124-144117.jpg",
+    "name": "snowman-mitten-cookies"
+  },
+  {
+    "src": "album2/20231123-094518.jpg",
+    "name": "chocolate-shapes"
+  },
+  {
+    "src": "album1/20240210-151711.jpg",
+    "name": "santa-snowman-figures"
+  },
+  {
+    "src": "album1/20240210-151505.jpg",
+    "name": "merry-christmas-wall"
+  },
+  {
+    "src": "album2/20251128-112310.jpg",
+    "name": "tree-cookie"
+  },
+  {
+    "src": "album1/20251126-123300.jpg",
+    "name": "santa-hats"
+  },
+  {
+    "src": "album1/20241214-084339.jpg",
+    "name": "treat-tin"
+  },
+  {
+    "src": "album2/20251127-131139.jpg",
+    "name": "cardboard-santa"
+  },
+  {
+    "src": "album1/20241213-223953.jpg",
+    "name": "cornflake-wreath"
+  },
+  {
+    "src": "album1/20221214-102408.jpg",
+    "name": "window-greeting"
+  },
+  {
+    "src": "album1/20251124-144123.jpg",
+    "name": "stars-and-stockings"
+  },
+  {
+    "src": "album2/20251128-115444.jpg",
+    "name": "shaping-coconut-trees"
+  },
+  {
+    "src": "album1/20251126-123112.jpg",
+    "name": "santa-beard"
+  },
+  {
+    "src": "album2/20231214-100630.jpg",
+    "name": "green-tree-treats"
+  },
+  {
+    "src": "album3/20240210-151715.jpg",
+    "name": "christmas-shelf"
+  },
+  {
+    "src": "album1/20240210-151743.jpg",
+    "name": "presents-under-tree"
+  },
+  {
+    "src": "album2/20241213-223931.jpg",
+    "name": "tree-treats-cooling"
+  },
+  {
+    "src": "album2/20251127-133402.jpg",
+    "name": "packed-cookies"
+  },
+  {
+    "src": "album3/20240210-151729.jpg",
+    "name": "decorated-tree"
+  },
+  {
+    "src": "album2/20241220-115025.jpg",
+    "name": "reindeer-snack-time"
+  },
+  {
+    "src": "album1/20251119-161822.jpg",
+    "name": "gift-boxes"
+  },
+  {
+    "src": "album2/20251127-133430.jpg",
+    "name": "packed-snowman-cookie"
+  },
+  {
+    "src": "album3/20251120-132115.jpg",
+    "name": "star-tree-cookies"
+  },
+  {
+    "src": "album2/20241222-122207.jpg",
+    "name": "cake-stand"
+  },
+  {
+    "src": "album3/20251125-165649.jpg",
+    "name": "lights-in-the-dark"
+  },
+  {
+    "src": "album2/20251127-133504.jpg",
+    "name": "packed-snowflake-cookie"
+  }
+]
