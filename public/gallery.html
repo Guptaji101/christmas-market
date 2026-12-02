@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Past Christmas Markets · UC Christmas Market</title>
+<meta name="description" content="Photos from our past Christmas Markets at Ulsan College: homemade treats, crafts and decorations. This year: Tuesday, December 8, 11:00–15:00.">
+<meta name="theme-color" content="#0F3D2E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Past Christmas Markets · UC Christmas Market">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;700;800&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js');</script>
+<script src="content.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body data-page="gallery">
+<a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="12" y="2" width="8" height="6" rx="2" fill="#F2B544"/><circle cx="16" cy="19" r="12" fill="#C8102E"/><path d="M5 16 Q16 21 27 16" stroke="#FFF6E9" stroke-width="2.5" fill="none"/><path d="M5.5 23 Q16 28 26.5 23" stroke="#F2B544" stroke-width="2" fill="none"/></svg>
+    <span class="brand-text" data-i18n="brand">UC Christmas Market</span>
+  </a>
+  <a class="nav-link" href="index.html">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>
+    <span class="nav-link-text" data-i18n="nav.home">Home</span>
+  </a>
+  <nav class="lang" aria-label="Choose language" data-i18n-aria="langLabel">
+    <button type="button" data-lang="en" lang="en" aria-pressed="true">English</button>
+    <button type="button" data-lang="ko" lang="ko" aria-pressed="false">한국어</button>
+    <button type="button" data-lang="vi" lang="vi" aria-pressed="false">Tiếng Việt</button>
+    <button type="button" data-lang="ne" lang="ne" aria-pressed="false">नेपाली</button>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="gallery-hero">
+    <canvas class="snow" aria-hidden="true"></canvas>
+    <div class="container hero-inner">
+      <a class="back-link" href="index.html" data-i18n="gallery.back">← This year's market</a>
+      <p class="kicker" data-i18n="gallery.kicker">Photos from 2022 – 2025</p>
+      <h1 class="section-title gallery-title" data-i18n="gallery.title">Past Christmas Markets</h1>
+      <p class="lead" data-i18n="gallery.intro">New here? This is what our Christmas Market looks like: homemade treats, crafts, decorations and lots of smiles. Tap a photo to see it bigger.</p>
+    </div>
+  </section>
+
+  <section class="section gallery-section">
+    <div class="container">
+      <div class="filters" role="group" aria-label="Filter photos" data-i18n-aria="gallery.filterLabel">
+        <button type="button" class="chip" data-filter="all" aria-pressed="true" data-i18n="gallery.cat.all">All</button>
+        <button type="button" class="chip" data-filter="food" aria-pressed="false" data-i18n="gallery.cat.food">Food</button>
+        <button type="button" class="chip" data-filter="crafts" aria-pressed="false" data-i18n="gallery.cat.crafts">Crafts</button>
+        <button type="button" class="chip" data-filter="decor" aria-pressed="false" data-i18n="gallery.cat.decor">Decorations</button>
+        <button type="button" class="chip" data-filter="market" aria-pressed="false" data-i18n="gallery.cat.market">Market day</button>
+      </div>
+      <ul class="gallery-grid" data-gallery></ul>
+      <p class="gallery-empty" data-gallery-empty hidden data-i18n="gallery.empty">Photos coming soon!</p>
+    </div>
+  </section>
+
+  <section class="section gallery-cta">
+    <div class="container cta-inner reveal">
+      <h2 class="section-title" data-i18n="gallery.ctaTitle">Come and make new memories!</h2>
+      <ul class="facts">
+        <li class="fact">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+          <div><span class="fact-label" data-i18n="info.dateLabel">Date</span><strong data-i18n="info.date">Tuesday, December 8</strong></div>
+        </li>
+        <li class="fact">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <div><span class="fact-label" data-i18n="info.timeLabel">Time</span><strong data-i18n="info.time">11:00 – 15:00</strong></div>
+        </li>
+        <li class="fact">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
+          <div><span class="fact-label" data-i18n="info.placeLabel">Place</span><strong data-i18n="info.place">2nd-floor Auditorium, Ulsan College</strong><span class="fact-sub" data-i18n="info.address">57 Daehak-ro, Nam-gu, Ulsan (West Campus)</span></div>
+        </li>
+      </ul>
+      <div class="actions">
+        <a class="btn btn-primary" href="index.html">
+          <span data-i18n="gallery.ctaButton">See this year's market</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p class="greeting"><span lang="en">Merry Christmas</span> · <span lang="ko">메리 크리스마스</span> · <span lang="vi">Giáng Sinh vui vẻ</span> · <span lang="ne">मेरी क्रिसमस</span></p>
+    <p class="hosted" data-i18n="footer.hosted">Hosted by UC Foreign Students · Global Business &amp; International Studies, Ulsan College</p>
+    <div class="maker">
+      <p class="credit">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M13.5 6l-3 12"/></svg>
+        <span data-i18n="footer.madeBy">Website by</span>
+        <strong data-developer>Aman Gupta</strong>
+      </p>
+      <div class="insta">
+        <img class="insta-qr" src="instagram-qr.svg" width="120" height="120" alt="QR code for Instagram @aman_gupta621" data-i18n-alt="footer.instaQr">
+        <div class="insta-text">
+          <p class="insta-follow" data-i18n="footer.follow">Follow me on Instagram</p>
+          <a class="btn btn-insta" data-instagram href="https://www.instagram.com/aman_gupta621/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>
+            <span>@aman_gupta621</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" data-lightbox hidden role="dialog" aria-modal="true" aria-label="Photo viewer" data-i18n-aria="gallery.viewer">
+  <div class="lb-backdrop" data-lb-close></div>
+  <figure class="lb-figure">
+    <img class="lb-img" data-lb-img src="data:," alt="">
+    <figcaption class="lb-caption">
+      <span data-lb-caption></span>
+      <span class="lb-count" data-lb-count></span>
+    </figcaption>
+  </figure>
+  <button type="button" class="lb-btn lb-close" data-lb-close aria-label="Close" data-i18n-aria="gallery.close">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+  </button>
+  <button type="button" class="lb-btn lb-prev" data-lb-prev aria-label="Previous photo" data-i18n-aria="gallery.prev">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+  </button>
+  <button type="button" class="lb-btn lb-next" data-lb-next aria-label="Next photo" data-i18n-aria="gallery.next">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+  </button>
+</div>
+
+<div class="toast" data-toast role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -35,6 +35,14 @@ window.SITE = {
 
   // How many stamps a visitor needs for the prize draw.
   stampsNeeded: 5,
+
+  // PAST MARKETS GALLERY: one line per photo. `file` is the name (without .webp) of a picture in
+  // public/gallery/ (big) and public/gallery/thumbs/ (small). `category`: food, crafts, decor or market.
+  // `featured: true` also shows the photo on the home page (up to 6). While the list is empty, the gallery
+  // link and home-page preview stay hidden.
+  //   { file: 'cookie-tray-2025', category: 'food', year: 2025, featured: true,
+  //     alt: { en: '...', ko: '...', vi: '...', ne: '...' }, caption: { en: '...', ko: '...', vi: '...', ne: '...' } },
+  gallery: [],
 };
 
 window.I18N = {
@@ -139,6 +147,29 @@ window.I18N = {
       madeBy: 'Website by',
       follow: 'Follow me on Instagram',
       instaQr: 'QR code for Instagram @aman_gupta621',
+    },
+    nav: { gallery: 'Gallery', home: 'Home' },
+    past: {
+      title: 'A peek at past markets',
+      text: "Cookies, crafts and Christmas cheer from our past markets. See what's waiting for you!",
+      button: 'See past markets',
+    },
+    gallery: {
+      metaTitle: 'Past Christmas Markets · UC Christmas Market',
+      metaDescription: 'Photos from our past Christmas Markets at Ulsan College. This year: Tuesday, December 8, 11:00–15:00.',
+      back: "← This year's market",
+      kicker: 'Photos from 2022 – 2025',
+      title: 'Past Christmas Markets',
+      intro: 'New here? This is what our Christmas Market looks like: homemade treats, crafts, decorations and lots of smiles. Tap a photo to see it bigger.',
+      filterLabel: 'Filter photos',
+      cat: { all: 'All', food: 'Food', crafts: 'Crafts', decor: 'Decorations', market: 'Market day' },
+      empty: 'Photos coming soon!',
+      viewer: 'Photo viewer',
+      close: 'Close',
+      prev: 'Previous photo',
+      next: 'Next photo',
+      ctaTitle: 'Come and make new memories!',
+      ctaButton: "See this year's market",
     },
     toast: {
       copied: 'Link copied!',
@@ -249,6 +280,29 @@ window.I18N = {
       follow: '인스타그램에서 팔로우해 주세요',
       instaQr: '인스타그램 @aman_gupta621 QR 코드',
     },
+    nav: { gallery: '갤러리', home: '홈' },
+    past: {
+      title: '지난 마켓 미리 보기',
+      text: '지난 마켓의 쿠키, 공예, 크리스마스 분위기를 구경해 보세요. 올해는 어떤 즐거움이 기다릴까요?',
+      button: '지난 마켓 사진 보기',
+    },
+    gallery: {
+      metaTitle: '지난 크리스마스 마켓 · UC 크리스마스 마켓',
+      metaDescription: '울산과학대학교 지난 크리스마스 마켓 사진. 올해는 12월 8일 (화) 11:00–15:00.',
+      back: '← 올해 마켓으로',
+      kicker: '2022 – 2025년 사진',
+      title: '지난 크리스마스 마켓',
+      intro: '처음이신가요? 직접 만든 간식, 공예, 장식, 그리고 많은 웃음 — 우리 크리스마스 마켓은 이런 모습이에요. 사진을 누르면 크게 볼 수 있어요.',
+      filterLabel: '사진 분류',
+      cat: { all: '전체', food: '음식', crafts: '공예', decor: '장식', market: '마켓 현장' },
+      empty: '사진이 곧 올라와요!',
+      viewer: '사진 보기',
+      close: '닫기',
+      prev: '이전 사진',
+      next: '다음 사진',
+      ctaTitle: '올해는 직접 추억을 만들어 보세요!',
+      ctaButton: '올해 마켓 보기',
+    },
     toast: {
       copied: '링크가 복사되었어요!',
       calendar: '캘린더 파일을 받았어요.',
@@ -358,6 +412,29 @@ window.I18N = {
       follow: 'Theo dõi mình trên Instagram',
       instaQr: 'Mã QR Instagram @aman_gupta621',
     },
+    nav: { gallery: 'Thư viện ảnh', home: 'Trang chủ' },
+    past: {
+      title: 'Nhìn lại các phiên chợ trước',
+      text: 'Bánh quy, đồ thủ công và không khí Giáng Sinh từ các phiên chợ trước. Xem điều gì đang chờ bạn!',
+      button: 'Xem ảnh các năm trước',
+    },
+    gallery: {
+      metaTitle: 'Các phiên Chợ Giáng Sinh trước · Chợ Giáng Sinh UC',
+      metaDescription: 'Ảnh các phiên Chợ Giáng Sinh trước tại Ulsan College. Năm nay: Thứ Ba, 08/12, 11:00–15:00.',
+      back: '← Chợ năm nay',
+      kicker: 'Ảnh từ 2022 – 2025',
+      title: 'Các phiên Chợ Giáng Sinh trước',
+      intro: 'Lần đầu đến? Chợ Giáng Sinh của chúng mình trông như thế này: đồ ăn tự làm, đồ thủ công, trang trí và thật nhiều nụ cười. Chạm vào ảnh để xem lớn hơn.',
+      filterLabel: 'Lọc ảnh',
+      cat: { all: 'Tất cả', food: 'Đồ ăn', crafts: 'Thủ công', decor: 'Trang trí', market: 'Ngày hội chợ' },
+      empty: 'Ảnh sắp được cập nhật!',
+      viewer: 'Xem ảnh',
+      close: 'Đóng',
+      prev: 'Ảnh trước',
+      next: 'Ảnh tiếp theo',
+      ctaTitle: 'Hãy đến và tạo kỷ niệm mới!',
+      ctaButton: 'Xem chợ năm nay',
+    },
     toast: {
       copied: 'Đã sao chép liên kết!',
       calendar: 'Đã tải tệp lịch.',
@@ -466,6 +543,29 @@ window.I18N = {
       madeBy: 'वेबसाइट निर्माण:',
       follow: 'मलाई इन्स्टाग्राममा फलो गर्नुहोस्',
       instaQr: 'इन्स्टाग्राम @aman_gupta621 को QR कोड',
+    },
+    nav: { gallery: 'ग्यालेरी', home: 'गृहपृष्ठ' },
+    past: {
+      title: 'पुराना बजारको झलक',
+      text: 'पुराना बजारका कुकी, हस्तकला र क्रिसमसको रौनक हेर्नुहोस्। तपाईंलाई के पर्खिरहेको छ, हेर्नुहोस्!',
+      button: 'पुराना फोटो हेर्नुहोस्',
+    },
+    gallery: {
+      metaTitle: 'पुराना क्रिसमस बजार · UC क्रिसमस बजार',
+      metaDescription: 'उल्सान कलेजका पुराना क्रिसमस बजारका फोटोहरू। यस वर्ष: मंगलबार, डिसेम्बर ८, ११:००–१५:००।',
+      back: '← यस वर्षको बजार',
+      kicker: '२०२२ – २०२५ का फोटोहरू',
+      title: 'पुराना क्रिसमस बजार',
+      intro: 'पहिलो पटक? हाम्रो क्रिसमस बजार यस्तो देखिन्छ: घरमै बनाइएका मिठाइ, हस्तकला, सजावट र धेरै मुस्कानहरू। ठूलो हेर्न फोटोमा थिच्नुहोस्।',
+      filterLabel: 'फोटो छान्नुहोस्',
+      cat: { all: 'सबै', food: 'खानेकुरा', crafts: 'हस्तकला', decor: 'सजावट', market: 'बजारको दिन' },
+      empty: 'फोटोहरू छिट्टै आउँदैछन्!',
+      viewer: 'फोटो हेर्ने',
+      close: 'बन्द गर्नुहोस्',
+      prev: 'अघिल्लो फोटो',
+      next: 'अर्को फोटो',
+      ctaTitle: 'आउनुहोस्, नयाँ सम्झना बनाऔँ!',
+      ctaButton: 'यस वर्षको बजार हेर्नुहोस्',
     },
     toast: {
       copied: 'लिङ्क कपी भयो!',

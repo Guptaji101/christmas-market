@@ -1,2 +1,6 @@
 Thumbs.db
 .DS_Store
+
+# Full-size album downloads stay on your computer, never on GitHub
+gallery-originals/
+.venv/
