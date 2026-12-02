@@ -13,15 +13,19 @@ Website by **Gupta Aman Kumar**.
   It picks the visitor's phone language automatically and remembers their choice.
   A link can open a language directly: `?lang=ko`, `?lang=en`, `?lang=vi`, `?lang=ne`.
 - Live countdown to the market, then "open now" and "thank you" messages.
-- Mystery Santa section, activities, price menu and prizes.
+- Mystery Santa section, activities (including photo printing) and the price menu.
+- Stamp Rally: how it works, the 7 stamp tables, the prize, and a tap-to-try preview card.
 - "Add to calendar", "Get directions" (Naver Map) and "Share" buttons.
 - Works on phones first; respects "reduce motion" settings.
 
-## Update the price menu or prizes
+## Update the price menu or the Stamp Rally prize
 
-Open `public/content.js` and fill in the `menu` and `prizes` lists.
-While a list is empty, the site shows "Coming soon". Save, commit and push:
-Render updates the live site by itself in about a minute.
+Open `public/content.js`:
+- `menu`: add one line per item. While the list is empty, the site shows "Coming soon".
+- `stampPrize`: change the prize text in all four languages (it says "Revealed soon!" for now).
+- `stampsNeeded`: how many stamps are needed for the draw (5).
+
+Save, commit and push: Render updates the live site by itself in about a minute.
 
 ## Run it on your computer
 

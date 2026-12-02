@@ -238,16 +238,103 @@ html[lang="ne"] .section-title { line-height: 1.35; letter-spacing: 0; }
 .act-card h3 { margin: 0 0 6px; font-family: var(--font-display); font-size: 22px; font-weight: 800; line-height: 1.3; }
 .act-card p { color: var(--muted-ink); }
 
-/* Menu + prize */
+/* Featured "Photo printing" card spans the whole row */
+.act-feature { grid-column: 1 / -1; display: grid; gap: 16px; align-items: center; background: var(--pine); color: var(--cream); }
+@media (min-width: 560px) { .act-feature { grid-template-columns: auto minmax(0, 1fr); gap: 22px; } }
+.act-feature .act-icon { margin-bottom: 0; width: 72px; height: 72px; border-radius: 20px; background: var(--gold); }
+.act-feature .act-icon svg { width: 38px; height: 38px; stroke: var(--ink); }
+.act-grid .act-feature .act-icon { background: var(--gold); }
+.act-grid .act-feature .act-icon svg { stroke: var(--ink); }
+.act-feature h3 { font-size: 26px; }
+.act-feature p { color: var(--cream); font-size: 17px; max-width: 62ch; }
+.act-feature:hover { box-shadow: 9px 9px 0 var(--gold); }
+
+/* ---------- Stamp Rally ---------- */
+.stamp-rally { background: var(--red); color: var(--cream); }
+.stamp-head .lead { margin-bottom: 0; }
+.stamp-layout { display: grid; gap: 22px; margin-top: 28px; }
+@media (min-width: 900px) { .stamp-layout { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px; align-items: start; } }
+.sub-title { margin: 0 0 14px; font-family: var(--font-display); font-weight: 800; font-size: 22px; line-height: 1.3; }
+
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.steps li {
+  display: flex; align-items: flex-start; gap: 14px;
+  padding: 14px 16px; border-radius: 16px;
+  background: rgba(0, 0, 0, .16); font-size: 17px; line-height: 1.45;
+}
+.step-num {
+  flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--gold); color: var(--ink);
+  font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-weight: 800; font-size: 18px; line-height: 1;
+}
+
+.prize-box {
+  display: flex; align-items: center; gap: 16px; margin-top: 16px;
+  padding: 16px 18px; border-radius: 18px;
+  background: var(--pine-deep); border: 2px solid var(--gold);
+}
+.prize-box svg { width: 40px; height: 40px; flex-shrink: 0; fill: none; stroke: var(--gold); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.prize-label { display: block; font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); }
+html[lang="ko"] .prize-label, html[lang="ne"] .prize-label { letter-spacing: .02em; font-size: 14px; }
+.prize-box strong { display: block; font-family: var(--font-display); font-size: 24px; line-height: 1.3; }
+
+/* The stamp card looks like a real paper card */
+.stamp-card {
+  padding: 24px; border-radius: 24px;
+  background: var(--cream); color: var(--ink);
+  border: 3px dashed var(--red); outline: 8px solid var(--cream);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .25);
+}
+.stamp-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (min-width: 480px) { .stamp-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.stamp-grid li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+@media (min-width: 480px) { .stamp-grid li:last-child:nth-child(odd) { grid-column: auto; } }
+.stamp {
+  appearance: none; width: 100%; height: 100%; min-height: 118px; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px;
+  padding: 12px 8px; border-radius: 16px;
+  background: #FFFFFF; color: var(--ink); border: 2px solid rgba(15, 61, 46, .18);
+  font-family: var(--font-body); font-size: 14px; font-weight: 700; line-height: 1.3; text-align: center;
+  transition: transform .15s var(--ease), border-color .2s var(--ease), background-color .2s var(--ease);
+}
+.stamp:hover { border-color: var(--red); }
+.stamp:active { transform: scale(.96); }
+.stamp-circle {
+  position: relative; width: 56px; height: 56px; border-radius: 50%;
+  display: grid; place-items: center;
+  border: 2px dashed rgba(15, 61, 46, .45);
+}
+.stamp-circle svg { width: 28px; height: 28px; fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.stamp[aria-pressed="true"] { background: #FFF1F1; border-color: var(--red); }
+.stamp[aria-pressed="true"] .stamp-circle {
+  border: 3px solid var(--red); background: var(--red);
+  transform: rotate(-12deg);
+  animation: stampIn .35s var(--ease);
+}
+.stamp[aria-pressed="true"] .stamp-circle svg { stroke: var(--cream); }
+@keyframes stampIn { from { transform: scale(1.7) rotate(-30deg); opacity: 0; } to { transform: scale(1) rotate(-12deg); opacity: 1; } }
+
+.stamp-progress { margin-top: 18px; }
+.progress-track { position: relative; height: 14px; border-radius: 999px; background: rgba(15, 61, 46, .14); overflow: hidden; }
+.progress-fill { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: 999px; background: var(--red); transition: width .4s var(--ease); }
+.progress-goal { position: absolute; top: 0; bottom: 0; left: calc(5 / 7 * 100%); width: 3px; background: var(--gold); }
+.stamp-count { margin-top: 10px; font-size: 17px; font-weight: 800; }
+.stamp-card.is-ready .stamp-count { color: var(--red); }
+.stamp-note { margin-top: 8px; font-size: 14px; color: var(--muted-ink); }
+.text-btn {
+  appearance: none; margin-top: 6px; min-height: 44px; padding: 0 4px; border: 0; background: none; cursor: pointer;
+  color: var(--red); font-family: var(--font-body); font-size: 15px; font-weight: 700;
+  text-decoration: underline; text-underline-offset: 3px;
+}
+
+/* Menu */
 .menu-prize { background: var(--pine); }
-.panels { display: grid; gap: 20px; }
-@media (min-width: 820px) { .panels { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.panels { display: grid; gap: 20px; max-width: 760px; }
 .panel { padding: 28px; border-radius: 26px; }
 .panel-title { margin: 0 0 14px; font-family: var(--font-display); font-weight: 800; font-size: clamp(28px, 6vw, 40px); line-height: 1.2; }
 html[lang="ne"] .panel-title { line-height: 1.4; }
 .panel-menu { background: var(--cream); color: var(--ink); }
-.panel-prize { background: var(--red); color: var(--cream); }
-.qr-icon { width: 56px; height: 56px; margin-bottom: 14px; fill: none; stroke: var(--gold); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
 .soon { padding: 26px 20px; border: 2px dashed currentColor; border-radius: 18px; text-align: center; }
 .soon-badge {
@@ -256,14 +343,10 @@ html[lang="ne"] .panel-title { line-height: 1.4; }
   animation: pulse 2.2s ease-in-out infinite;
 }
 @keyframes pulse { 50% { transform: scale(1.06); } }
-.prize-soon { margin-top: 16px; padding: 14px 18px; border-radius: 14px; background: rgba(0, 0, 0, .18); font-weight: 700; }
-
-.price-list, .prize-list { list-style: none; margin: 0; padding: 0; }
+.price-list { list-style: none; margin: 0; padding: 0; }
 .price-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 14px 0; border-bottom: 2px dashed rgba(15, 61, 46, .25); font-size: 17px; }
 .price-list li:last-child { border-bottom: 0; }
 .price-list .price { font-weight: 800; white-space: nowrap; color: var(--red); }
-.prize-list { margin-top: 16px; display: grid; gap: 8px; }
-.prize-list li { padding: 12px 16px; border-radius: 12px; background: rgba(0, 0, 0, .18); font-weight: 700; }
 
 /* ---------- Footer ---------- */
 .footer {

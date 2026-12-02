@@ -21,10 +21,18 @@ window.SITE = {
   //   { price: '₩1,000', name: { en: 'Cookie bag', ko: '쿠키 봉지', vi: 'Túi bánh quy', ne: 'कुकी झोला' } },
   menu: [],
 
-  // PRIZES: leave the list empty [] to show "Prizes will be announced soon".
-  // When prizes are decided, add one line per prize, for example:
-  //   { name: { en: 'Santa photo print', ko: '산타 사진 인화', vi: 'Ảnh in cùng Ông già Noel', ne: 'सान्तासँगको फोटो प्रिन्ट' } },
-  prizes: [],
+  // STAMP RALLY PRIZE: change this text when the prize is decided.
+  // Write it in all four languages, for example:
+  //   en: 'A Christmas gift box', ko: '크리스마스 선물 상자', vi: 'Hộp quà Giáng Sinh', ne: 'क्रिसमस उपहार बाकस',
+  stampPrize: {
+    en: 'Revealed soon!',
+    ko: '곧 공개됩니다!',
+    vi: 'Sắp bật mí!',
+    ne: 'छिट्टै खुलासा हुनेछ!',
+  },
+
+  // How many stamps a visitor needs for the prize draw.
+  stampsNeeded: 5,
 };
 
 window.I18N = {
@@ -85,17 +93,42 @@ window.I18N = {
       wish: { title: 'Wish tree', desc: 'Hang your own Christmas greeting.' },
       cocoa: { title: 'Hot chocolate & snacks', desc: 'Marshmallow dipping, hot snacks and candy canes.' },
       deals: { title: 'Set deals', desc: 'One price, lots of treats.' },
+      photo: {
+        title: 'Photo printing',
+        desc: 'Print any photo! Add frames, names, messages or make it a Christmas card. Printed on the spot and yours to take home.',
+      },
     },
     menu: {
       title: 'Price menu',
       soon: 'Coming soon',
       soonText: "We're still cooking up the prices. Check back here before the market!",
     },
-    prize: {
-      title: 'Scan & win',
-      text: 'Scan the QR code at the market for a chance to win a prize.',
-      soon: 'Prizes will be announced soon.',
-      listTitle: 'Prizes',
+    stamp: {
+      title: 'Stamp Rally 🎄',
+      intro: 'Play your way around the market, fill your card and win a prize.',
+      howTitle: 'How it works',
+      steps: [
+        'Get your free stamp card at the entrance.',
+        'Try the activities and collect a stamp at each table (7 tables).',
+        'Collect at least 5 stamps to enter the prize draw.',
+        'Show your card at the prize table to get your draw ticket.',
+      ],
+      tablesTitle: 'The 7 stamp tables',
+      tables: {
+        cookie: 'Cookie decorating',
+        choc: 'Chocolate making',
+        card: 'Card making',
+        craft: 'Craft building',
+        wish: 'Wish tree',
+        souvenir: 'DIY souvenirs',
+        santa: 'Santa photos & prints',
+      },
+      prizeLabel: 'Prize',
+      preview: 'Preview: tap the stamps to see how your card fills up. Real stamps are given at each table.',
+      count: '{n} / 7 stamps',
+      need: '{k} more to enter the draw',
+      done: "That's enough for the prize draw!",
+      reset: 'Clear card',
     },
     footer: {
       greeting: 'Merry Christmas',
@@ -166,17 +199,42 @@ window.I18N = {
       wish: { title: '소원 나무', desc: '나만의 크리스마스 인사를 걸어 보세요.' },
       cocoa: { title: '핫초코 & 간식', desc: '마시멜로 디핑, 따뜻한 간식, 캔디케인.' },
       deals: { title: '세트 할인', desc: '한 가격에 다양한 간식을!' },
+      photo: {
+        title: '사진 인화',
+        desc: '어떤 사진이든 인화해 드려요! 프레임, 이름, 메시지를 넣거나 크리스마스 카드로 만들어 보세요. 현장에서 바로 인화해 가져가실 수 있어요.',
+      },
     },
     menu: {
       title: '가격표',
       soon: '곧 공개됩니다',
       soonText: '가격을 열심히 준비하고 있어요. 마켓 전에 여기서 확인하세요!',
     },
-    prize: {
-      title: '스캔하고 선물 받기',
-      text: '마켓에서 QR 코드를 스캔하고 상품에 도전하세요.',
-      soon: '상품은 곧 공개됩니다.',
-      listTitle: '상품',
+    stamp: {
+      title: '스탬프 랠리 🎄',
+      intro: '마켓을 즐기며 카드를 채우고 경품에 도전하세요.',
+      howTitle: '참여 방법',
+      steps: [
+        '입구에서 무료 스탬프 카드를 받으세요.',
+        '체험을 즐기고 각 테이블에서 스탬프를 받으세요 (테이블 7곳).',
+        '스탬프를 5개 이상 모으면 경품 추첨에 참여할 수 있어요.',
+        '경품 테이블에서 카드를 보여 주고 추첨권을 받으세요.',
+      ],
+      tablesTitle: '스탬프 테이블 7곳',
+      tables: {
+        cookie: '쿠키 꾸미기',
+        choc: '초콜릿 만들기',
+        card: '카드 만들기',
+        craft: '공예 만들기',
+        wish: '소원 나무',
+        souvenir: 'DIY 기념품',
+        santa: '산타 사진 & 인화',
+      },
+      prizeLabel: '경품',
+      preview: '미리 보기: 스탬프를 눌러 카드가 채워지는 모습을 확인해 보세요. 실제 스탬프는 각 테이블에서 받아요.',
+      count: '스탬프 {n} / 7',
+      need: '{k}개 더 모으면 추첨 참여!',
+      done: '경품 추첨에 참여할 수 있어요!',
+      reset: '카드 비우기',
     },
     footer: {
       greeting: '메리 크리스마스',
@@ -247,17 +305,42 @@ window.I18N = {
       wish: { title: 'Cây điều ước', desc: 'Treo lời chúc Giáng Sinh của bạn.' },
       cocoa: { title: 'Ca cao nóng & đồ ăn', desc: 'Nhúng kẹo dẻo, đồ ăn nóng và kẹo gậy.' },
       deals: { title: 'Combo ưu đãi', desc: 'Một giá, nhiều món ngon.' },
+      photo: {
+        title: 'In ảnh',
+        desc: 'In bất kỳ bức ảnh nào! Thêm khung, tên, lời nhắn hoặc làm thành thiệp Giáng Sinh. In ngay tại chỗ để bạn mang về.',
+      },
     },
     menu: {
       title: 'Bảng giá',
       soon: 'Sắp ra mắt',
       soonText: 'Chúng mình đang chuẩn bị bảng giá. Hãy quay lại đây trước ngày diễn ra chợ nhé!',
     },
-    prize: {
-      title: 'Quét mã & nhận quà',
-      text: 'Quét mã QR tại chợ để có cơ hội nhận quà.',
-      soon: 'Giải thưởng sẽ được công bố sớm.',
-      listTitle: 'Giải thưởng',
+    stamp: {
+      title: 'Hành trình đóng dấu 🎄',
+      intro: 'Vui chơi khắp chợ, đóng đầy thẻ và rinh quà.',
+      howTitle: 'Cách tham gia',
+      steps: [
+        'Nhận thẻ đóng dấu miễn phí ở lối vào.',
+        'Tham gia các hoạt động và nhận một con dấu ở mỗi bàn (7 bàn).',
+        'Thu thập ít nhất 5 con dấu để tham gia bốc thăm trúng thưởng.',
+        'Đưa thẻ tại bàn giải thưởng để nhận phiếu bốc thăm.',
+      ],
+      tablesTitle: '7 bàn đóng dấu',
+      tables: {
+        cookie: 'Trang trí bánh quy',
+        choc: 'Làm sô-cô-la',
+        card: 'Làm thiệp',
+        craft: 'Làm đồ thủ công',
+        wish: 'Cây điều ước',
+        souvenir: 'Quà lưu niệm tự làm',
+        santa: 'Chụp & in ảnh cùng Ông già Noel',
+      },
+      prizeLabel: 'Giải thưởng',
+      preview: 'Xem thử: chạm vào các con dấu để xem thẻ được đóng đầy thế nào. Con dấu thật được đóng tại mỗi bàn.',
+      count: '{n} / 7 con dấu',
+      need: 'Thêm {k} con dấu nữa để bốc thăm',
+      done: 'Đủ điều kiện bốc thăm rồi!',
+      reset: 'Xóa thẻ',
     },
     footer: {
       greeting: 'Giáng Sinh vui vẻ',
@@ -328,17 +411,42 @@ window.I18N = {
       wish: { title: 'इच्छा रूख', desc: 'आफ्नो क्रिसमस शुभकामना झुन्ड्याउनुहोस्।' },
       cocoa: { title: 'हट चकलेट र खाजा', desc: 'मार्शमेलो डिपिङ, तातो खाजा र क्यान्डी केन।' },
       deals: { title: 'सेट अफर', desc: 'एउटै मूल्यमा धेरै मिठाइ।' },
+      photo: {
+        title: 'फोटो प्रिन्ट',
+        desc: 'जुनसुकै फोटो प्रिन्ट गर्नुहोस्! फ्रेम, नाम, सन्देश थप्नुहोस् वा क्रिसमस कार्ड बनाउनुहोस्। त्यहीँ प्रिन्ट हुन्छ, अनि घर लैजान पाउनुहुन्छ।',
+      },
     },
     menu: {
       title: 'मूल्य सूची',
       soon: 'छिट्टै आउँदैछ',
       soonText: 'मूल्य तयार हुँदैछ। बजार अघि यहाँ फेरि हेर्नुहोस्!',
     },
-    prize: {
-      title: 'स्क्यान गर्नुहोस्, जित्नुहोस्',
-      text: 'बजारमा QR कोड स्क्यान गरेर पुरस्कार जित्ने मौका पाउनुहोस्।',
-      soon: 'पुरस्कार छिट्टै घोषणा गरिनेछ।',
-      listTitle: 'पुरस्कारहरू',
+    stamp: {
+      title: 'स्ट्याम्प र्‍याली 🎄',
+      intro: 'बजार घुम्दै कार्ड भर्नुहोस् र पुरस्कार जित्नुहोस्।',
+      howTitle: 'कसरी भाग लिने',
+      steps: [
+        'प्रवेशद्वारमा निःशुल्क स्ट्याम्प कार्ड लिनुहोस्।',
+        'गतिविधिहरूमा भाग लिनुहोस् र हरेक टेबलमा एउटा स्ट्याम्प लिनुहोस् (७ टेबल)।',
+        'पुरस्कार गोलाप्रथामा सहभागी हुन कम्तीमा ५ वटा स्ट्याम्प जम्मा गर्नुहोस्।',
+        'गोलाप्रथाको टिकट लिन पुरस्कार टेबलमा आफ्नो कार्ड देखाउनुहोस्।',
+      ],
+      tablesTitle: '७ स्ट्याम्प टेबल',
+      tables: {
+        cookie: 'कुकी सजावट',
+        choc: 'चकलेट बनाउने',
+        card: 'कार्ड बनाउने',
+        craft: 'हस्तकला निर्माण',
+        wish: 'इच्छा रूख',
+        souvenir: 'DIY सम्झनाको चिनो',
+        santa: 'सान्तासँग फोटो र प्रिन्ट',
+      },
+      prizeLabel: 'पुरस्कार',
+      preview: 'पूर्वावलोकन: कार्ड कसरी भरिन्छ हेर्न स्ट्याम्पहरूमा थिच्नुहोस्। वास्तविक स्ट्याम्प हरेक टेबलमा दिइन्छ।',
+      count: '{n} / 7 स्ट्याम्प',
+      need: 'गोलाप्रथाका लागि अझै {k} वटा',
+      done: 'गोलाप्रथाका लागि पुग्यो!',
+      reset: 'कार्ड खाली गर्नुहोस्',
     },
     footer: {
       greeting: 'मेरी क्रिसमस',

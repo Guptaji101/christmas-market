@@ -84,7 +84,8 @@
     try { localStorage.setItem(STORAGE_KEY, current); } catch (e) { /* ignore */ }
 
     renderMenu();
-    renderPrizes();
+    renderStampPrize();
+    renderStampProgress();
     renderCountdownStatus();
     if (hintIndex >= 0) showHint(false);
   }
@@ -124,27 +125,41 @@
     box.appendChild(ul);
   }
 
-  function renderPrizes() {
-    var box = $('[data-prizes]');
-    if (!box) return;
-    var items = SITE.prizes || [];
-    box.textContent = '';
-    if (!items.length) {
-      var p = document.createElement('p');
-      p.className = 'prize-soon';
-      p.textContent = t('prize.soon');
-      box.appendChild(p);
-      return;
-    }
-    var ul = document.createElement('ul');
-    ul.className = 'prize-list';
-    ul.setAttribute('aria-label', t('prize.listTitle'));
-    items.forEach(function (item) {
-      var li = document.createElement('li');
-      li.textContent = localName(item.name);
-      ul.appendChild(li);
-    });
-    box.appendChild(ul);
+  /* ---------- Stamp Rally ---------- */
+  function renderStampPrize() {
+    var el = $('[data-stamp-prize]');
+    if (el) el.textContent = localName(SITE.stampPrize) || '';
+  }
+
+  function renderStampProgress() {
+    var stamps = $all('[data-stamp]');
+    if (!stamps.length) return;
+    var total = stamps.length;
+    var needed = SITE.stampsNeeded || 5;
+    var have = stamps.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; }).length;
+    var fill = $('[data-progress]');
+    if (fill) fill.style.width = (have / total * 100) + '%';
+    var goal = $('.progress-goal');
+    if (goal) goal.style.left = (needed / total * 100) + '%';
+    var countText = String(t('stamp.count')).replace('{n}', have);
+    var status = have >= needed
+      ? t('stamp.done')
+      : String(t('stamp.need')).replace('{k}', needed - have);
+    var count = $('[data-stamp-count]');
+    if (count) count.textContent = countText + ' · ' + status;
+    var card = $('.stamp-card');
+    if (card) card.classList.toggle('is-ready', have >= needed);
+  }
+
+  function toggleStamp(btn) {
+    var on = btn.getAttribute('aria-pressed') !== 'true';
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    renderStampProgress();
+  }
+
+  function resetStamps() {
+    $all('[data-stamp]').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+    renderStampProgress();
   }
 
   /* ---------- Countdown ---------- */
@@ -375,12 +390,16 @@
       btn.addEventListener('click', function () { applyLang(btn.getAttribute('data-lang')); });
     });
     document.addEventListener('click', function (e) {
-      var target = e.target.closest ? e.target.closest('[data-action]') : null;
+      if (!e.target.closest) return;
+      var stamp = e.target.closest('[data-stamp]');
+      if (stamp) { toggleStamp(stamp); return; }
+      var target = e.target.closest('[data-action]');
       if (!target) return;
       var action = target.getAttribute('data-action');
       if (action === 'calendar') downloadCalendar();
       else if (action === 'share') share();
       else if (action === 'santa') { wiggleSanta(); showHint(true); }
+      else if (action === 'reset-stamps') resetStamps();
     });
 
     applyLang(initialLang());
