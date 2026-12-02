@@ -72,6 +72,10 @@
       var v = t(el.getAttribute('data-i18n-aria'));
       if (typeof v === 'string') el.setAttribute('aria-label', v);
     });
+    $all('[data-i18n-alt]').forEach(function (el) {
+      var v = t(el.getAttribute('data-i18n-alt'));
+      if (typeof v === 'string') el.setAttribute('alt', v);
+    });
 
     document.title = t('meta.title');
     var desc = $('meta[name="description"]');
@@ -264,7 +268,7 @@
       'DTSTART:' + icsDate(SITE.eventStart),
       'DTEND:' + icsDate(SITE.eventEnd),
       'SUMMARY:' + icsEscape(t('ics.title')),
-      'LOCATION:' + icsEscape(t('info.place')),
+      'LOCATION:' + icsEscape(t('info.place') + ', ' + t('info.address')),
       'DESCRIPTION:' + icsEscape(t('hero.tagline') + ' ' + pageUrl),
       'END:VEVENT',
       'END:VCALENDAR'
@@ -385,6 +389,8 @@
     if (dev && SITE.developer) dev.textContent = SITE.developer;
     var map = $('[data-map]');
     if (map && SITE.mapUrl) map.setAttribute('href', SITE.mapUrl);
+    var insta = $('[data-instagram]');
+    if (insta && SITE.instagram) insta.setAttribute('href', SITE.instagram);
 
     $all('.lang button').forEach(function (btn) {
       btn.addEventListener('click', function () { applyLang(btn.getAttribute('data-lang')); });

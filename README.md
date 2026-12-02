@@ -5,7 +5,7 @@ The website for the UC Foreign Students' Christmas Market at Ulsan College
 
 **Live website:** https://uc-christmas-market.onrender.com
 
-Website by **Gupta Aman Kumar**.
+Website by **Aman Gupta** · Instagram [@aman_gupta621](https://www.instagram.com/aman_gupta621/).
 
 ## What it does
 

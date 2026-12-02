@@ -10,11 +10,13 @@ window.SITE = {
   eventStart: '2026-12-08T11:00:00+09:00',
   eventEnd: '2026-12-08T15:00:00+09:00',
 
-  // Shown in the footer as the website's creator.
-  developer: 'Gupta Aman Kumar',
+  // Shown in the footer as the website's creator, with an Instagram link and QR code.
+  developer: 'Aman Gupta',
+  instagram: 'https://www.instagram.com/aman_gupta621/',
 
-  // "Get directions" button opens this map search.
-  mapUrl: 'https://map.naver.com/p/search/' + encodeURIComponent('울산과학대학교 서부캠퍼스'),
+  // "Get directions" button: Kakao Map search for the venue's street address
+  // (Ulsan College West Campus, 57 Daehak-ro, Nam-gu, Ulsan).
+  mapUrl: 'https://map.kakao.com/link/search/' + encodeURIComponent('울산 남구 대학로 57'),
 
   // PRICE MENU: leave the list empty [] to show "Coming soon".
   // When prices are decided, add one line per item, for example:
@@ -57,6 +59,7 @@ window.I18N = {
       time: '11:00 – 15:00',
       placeLabel: 'Place',
       place: '2nd-floor Auditorium, Ulsan College',
+      address: '57 Daehak-ro, Nam-gu, Ulsan (West Campus)',
     },
     countdown: {
       title: 'The market opens in',
@@ -134,6 +137,8 @@ window.I18N = {
       greeting: 'Merry Christmas',
       hosted: 'Hosted by UC Foreign Students · Global Business & International Studies, Ulsan College',
       madeBy: 'Website by',
+      follow: 'Follow me on Instagram',
+      instaQr: 'QR code for Instagram @aman_gupta621',
     },
     toast: {
       copied: 'Link copied!',
@@ -163,6 +168,7 @@ window.I18N = {
       time: '11:00 – 15:00',
       placeLabel: '장소',
       place: '울산과학대학교 2층 강당',
+      address: '울산 남구 대학로 57 (서부캠퍼스)',
     },
     countdown: {
       title: '마켓 오픈까지',
@@ -240,6 +246,8 @@ window.I18N = {
       greeting: '메리 크리스마스',
       hosted: '주최: 울산과학대학교 외국인 유학생 (글로벌 비즈니스 · 국제학)',
       madeBy: '웹사이트 제작',
+      follow: '인스타그램에서 팔로우해 주세요',
+      instaQr: '인스타그램 @aman_gupta621 QR 코드',
     },
     toast: {
       copied: '링크가 복사되었어요!',
@@ -269,6 +277,7 @@ window.I18N = {
       time: '11:00 – 15:00',
       placeLabel: 'Địa điểm',
       place: 'Hội trường tầng 2, Ulsan College',
+      address: '57 Daehak-ro, Nam-gu, Ulsan (cơ sở phía Tây)',
     },
     countdown: {
       title: 'Chợ mở cửa sau',
@@ -346,6 +355,8 @@ window.I18N = {
       greeting: 'Giáng Sinh vui vẻ',
       hosted: 'Tổ chức bởi sinh viên quốc tế UC · Kinh doanh Toàn cầu & Nghiên cứu Quốc tế, Ulsan College',
       madeBy: 'Website được thực hiện bởi',
+      follow: 'Theo dõi mình trên Instagram',
+      instaQr: 'Mã QR Instagram @aman_gupta621',
     },
     toast: {
       copied: 'Đã sao chép liên kết!',
@@ -375,6 +386,7 @@ window.I18N = {
       time: '११:०० – १५:००',
       placeLabel: 'स्थान',
       place: 'दोस्रो तल्लाको सभाहल, उल्सान कलेज',
+      address: '57 Daehak-ro, Nam-gu, Ulsan (पश्चिम क्याम्पस)',
     },
     countdown: {
       title: 'बजार खुल्न बाँकी',
@@ -452,6 +464,8 @@ window.I18N = {
       greeting: 'मेरी क्रिसमस',
       hosted: 'आयोजक: UC विदेशी विद्यार्थीहरू · ग्लोबल बिजनेस तथा अन्तर्राष्ट्रिय अध्ययन, उल्सान कलेज',
       madeBy: 'वेबसाइट निर्माण:',
+      follow: 'मलाई इन्स्टाग्राममा फलो गर्नुहोस्',
+      instaQr: 'इन्स्टाग्राम @aman_gupta621 को QR कोड',
     },
     toast: {
       copied: 'लिङ्क कपी भयो!',
