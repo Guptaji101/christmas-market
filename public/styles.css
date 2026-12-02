@@ -401,14 +401,23 @@ html[lang="ne"] .panel-title { line-height: 1.4; }
 .nav-link {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   min-height: 44px; min-width: 44px; padding: 0 14px; margin-right: auto;
-  border-radius: 999px; border: 1px solid rgba(255, 246, 233, .25);
-  color: var(--cream); text-decoration: none;
-  font-family: var(--font-ui); font-size: 15px; font-weight: 600; white-space: nowrap;
-  transition: background-color .2s var(--ease);
+  border-radius: 999px; border: 2px solid var(--cream);
+  background: var(--red); color: var(--cream); text-decoration: none;
+  font-family: var(--font-ui); font-size: 15px; font-weight: 700; white-space: nowrap;
+  box-shadow: 0 0 0 0 rgba(242, 181, 68, .7);
+  animation: navCallout 1.8s ease-out 1s 3;
+  transition: background-color .2s var(--ease), transform .15s var(--ease);
 }
 .nav-link[hidden] { display: none; }
-.nav-link:hover { background: rgba(255, 246, 233, .12); }
-.nav-link svg { width: 20px; height: 20px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.nav-link:hover { background: #D91C3A; }
+.nav-link:active { transform: scale(.95); }
+.nav-link svg { width: 22px; height: 22px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+/* A gold ring ripples out three times after the page loads, then stops */
+@keyframes navCallout {
+  0% { box-shadow: 0 0 0 0 rgba(242, 181, 68, .75); }
+  70% { box-shadow: 0 0 0 12px rgba(242, 181, 68, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(242, 181, 68, 0); }
+}
 @media (max-width: 640px) {
   .topbar:has(.nav-link:not([hidden])) .brand { display: none; }
   .nav-link { padding: 0; width: 44px; }
