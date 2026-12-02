@@ -18,10 +18,14 @@ window.SITE = {
   // (Ulsan College West Campus, 57 Daehak-ro, Nam-gu, Ulsan).
   mapUrl: 'https://map.kakao.com/link/search/' + encodeURIComponent('울산 남구 대학로 57'),
 
-  // PRICE MENU: leave the list empty [] to show "Coming soon".
-  // When prices are decided, add one line per item, for example:
-  //   { price: '₩1,000', name: { en: 'Cookie bag', ko: '쿠키 봉지', vi: 'Túi bánh quy', ne: 'कुकी झोला' } },
-  menu: [],
+  // PRICE MENU: one line per item (prices from last year's market).
+  // Leave the list empty [] to show "Coming soon" instead.
+  menu: [
+    { price: '₩10,000', name: { en: 'Large gift tin', ko: '큰 선물 틴', vi: 'Hộp thiếc quà lớn', ne: 'ठूलो उपहार टिन' } },
+    { price: '₩5,000', name: { en: 'Small gift tin', ko: '작은 선물 틴', vi: 'Hộp thiếc quà nhỏ', ne: 'सानो उपहार टिन' } },
+    { price: '₩1,000', name: { en: 'Cookie bag or large chocolate bag', ko: '쿠키 봉지 또는 큰 초콜릿 봉지', vi: 'Túi bánh quy hoặc túi sô-cô-la lớn', ne: 'कुकी झोला वा ठूलो चकलेट झोला' } },
+    { price: '₩2,000', name: { en: 'Assorted bag (pick any 5 items)', ko: '모둠 봉지 (원하는 5개 골라 담기)', vi: 'Túi tự chọn (chọn 5 món bất kỳ)', ne: 'मिश्रित झोला (जुनसुकै ५ वटा छान्नुहोस्)' } },
+  ],
 
   // STAMP RALLY PRIZE: change this text when the prize is decided.
   // Write it in all four languages, for example:
