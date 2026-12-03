@@ -328,6 +328,12 @@ html[lang="ko"] .prize-label, html[lang="ne"] .prize-label { letter-spacing: .02
   text-decoration: underline; text-underline-offset: 3px;
 }
 
+/* ---------- Digital Wish Tree teaser ---------- */
+.wishtree { background: var(--pine-deep); }
+.wishtree-inner { display: grid; gap: 24px; align-items: center; }
+@media (min-width: 760px) { .wishtree-inner { grid-template-columns: 200px minmax(0, 1fr); gap: 48px; } }
+.wishtree-art { width: min(180px, 46vw); height: auto; margin-inline: auto; filter: drop-shadow(0 0 24px rgba(242, 181, 68, .35)); }
+
 /* Menu */
 .menu-prize { background: var(--pine); }
 .panels { display: grid; gap: 20px; max-width: 760px; }

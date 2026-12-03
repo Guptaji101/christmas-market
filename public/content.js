@@ -185,6 +185,7 @@ window.I18N = {
       follow: 'Follow me on Instagram',
       instaQr: 'QR code for Instagram @aman_gupta621',
     },
+    wishtree: { kicker: 'New this year', title: 'Digital Wish Tree', text: 'Make a wish on Dec 8 and watch it appear on the big screen in the auditorium!', button: 'Make a wish' },
     nav: { gallery: 'Gallery', home: 'Home', galleryLong: 'See photos from past markets' },
     past: {
       title: 'A peek at past markets',
@@ -317,6 +318,7 @@ window.I18N = {
       follow: '인스타그램에서 팔로우해 주세요',
       instaQr: '인스타그램 @aman_gupta621 QR 코드',
     },
+    wishtree: { kicker: '올해 처음!', title: '디지털 소원 나무', text: '12월 8일에 소원을 빌고, 강당의 큰 화면에 나타나는 모습을 지켜보세요!', button: '소원 빌기' },
     nav: { gallery: '갤러리', home: '홈', galleryLong: '지난 마켓 사진 보러 가기' },
     past: {
       title: '지난 마켓 미리 보기',
@@ -449,6 +451,7 @@ window.I18N = {
       follow: 'Theo dõi mình trên Instagram',
       instaQr: 'Mã QR Instagram @aman_gupta621',
     },
+    wishtree: { kicker: 'Mới năm nay', title: 'Cây điều ước kỹ thuật số', text: 'Hãy ước một điều vào ngày 08/12 và xem điều ước xuất hiện trên màn hình lớn ở hội trường!', button: 'Ước một điều' },
     nav: { gallery: 'Thư viện ảnh', home: 'Trang chủ', galleryLong: 'Xem ảnh các phiên chợ trước' },
     past: {
       title: 'Nhìn lại các phiên chợ trước',
@@ -581,6 +584,7 @@ window.I18N = {
       follow: 'मलाई इन्स्टाग्राममा फलो गर्नुहोस्',
       instaQr: 'इन्स्टाग्राम @aman_gupta621 को QR कोड',
     },
+    wishtree: { kicker: 'यस वर्ष नयाँ', title: 'डिजिटल इच्छा रूख', text: 'डिसेम्बर ८ मा इच्छा गर्नुहोस् र सभाहलको ठूलो स्क्रिनमा देखिएको हेर्नुहोस्!', button: 'इच्छा गर्नुहोस्' },
     nav: { gallery: 'ग्यालेरी', home: 'गृहपृष्ठ', galleryLong: 'पुराना बजारका फोटो हेर्नुहोस्' },
     past: {
       title: 'पुराना बजारको झलक',
