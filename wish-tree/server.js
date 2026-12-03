@@ -133,7 +133,7 @@ app.get('/wt/qr.svg', async (req, res, next) => {
 });
 
 /* ---------- public API ---------- */
-app.get('/wt/api/health', (req, res) => res.json({ ok: true }));
+app.get('/wt/api/health', (req, res) => res.json({ ok: true, net: hash(req.ip || 'unknown').slice(0, 6) }));
 
 app.post('/wt/api/wishes', async (req, res, next) => {
   try {
