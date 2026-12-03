@@ -48,7 +48,7 @@ input[type="password"] { width: 100%; padding: 14px; border: 2px solid #CFD8D3; 
 .meta { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; color: var(--muted); font-size: 14px; }
 .who { font-weight: 800; color: var(--ink); font-size: 16px; }
 .flag { padding: 2px 8px; border-radius: 8px; background: #FDE3E6; color: #8C0D23; font-weight: 700; font-size: 13px; }
-.text { margin: 8px 0 12px; font-size: 20px; line-height: 1.4; overflow-wrap: anywhere; }
+.text { margin: 8px 0 12px; font-size: 20px; line-height: 1.4; word-break: keep-all; overflow-wrap: anywhere; }
 .actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; }
 .act { min-height: 52px; border-radius: 14px; border: 0; font: 800 17px 'Inter', 'Noto Sans KR', sans-serif; cursor: pointer; }
 .act-approve { background: #2E9E5B; color: #FFF; }

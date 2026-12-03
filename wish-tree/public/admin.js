@@ -140,5 +140,5 @@
   });
 
   // Try the saved session first; show the login form if it has expired.
-  api('/wt/api/admin/wishes').then(function () { showApp(); }).catch(function () {});
+  api('/wt/api/admin/wishes').then(function () { showApp(); }).catch(function () { if ($('app').hidden) showLogin(); });
 })();

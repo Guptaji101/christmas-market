@@ -1,14 +1,40 @@
-# Render Blueprint: a free static site (no server, no sleeping).
+# Render Blueprint for the Digital Wish Tree (server + database).
+#
+# The main website (uc-christmas-market, a Static Site serving ./public) was created by hand
+# in the Render dashboard and is not managed by this file.
+#
+# This Blueprint creates:
+#   - uc-wish-tree-db : free PostgreSQL database
+#   - uc-wish-tree    : Node web service in ./wish-tree, connected to the database automatically
+# Render asks for ADMIN_PASSWORD when you apply it; the other secrets are generated for you.
+
+databases:
+  - name: uc-wish-tree-db
+    plan: free
+    region: singapore
+    databaseName: wishtree
+    user: wishtree
+
 services:
   - type: web
-    name: uc-christmas-market
-    runtime: static
-    buildCommand: echo "Static site - nothing to build"
-    staticPublishPath: ./public
-    headers:
-      - path: /*
-        name: X-Content-Type-Options
-        value: nosniff
-      - path: /*
-        name: Referrer-Policy
-        value: strict-origin-when-cross-origin
+    name: uc-wish-tree
+    runtime: node
+    plan: free
+    region: singapore
+    rootDir: wish-tree
+    buildCommand: npm ci
+    startCommand: node server.js
+    healthCheckPath: /wt/api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: uc-wish-tree-db
+          property: connectionString
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: IP_SALT
+        generateValue: true
