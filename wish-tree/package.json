@@ -1,0 +1,19 @@
+{
+  "name": "uc-wish-tree",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Digital Wish Tree for the UC Christmas Market: /wish (phones), /tree (big screen), /admin (moderation).",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node seed.js"
+  },
+  "engines": {
+    "node": ">=22.5"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "pg": "^8.13.1",
+    "qrcode": "^1.5.4"
+  }
+}

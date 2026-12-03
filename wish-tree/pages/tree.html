@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wish Tree · UC Christmas Market 2026</title>
+<link rel="icon" href="/wt/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Noto+Sans:wght@500;700&family=Noto+Sans+KR:wght@500;700&family=Noto+Sans+Devanagari:wght@500;700&display=swap">
+<link rel="stylesheet" href="/wt/tree.css">
+<script src="/wt/tree.js" defer></script>
+</head>
+<body>
+<div class="stage" id="stage">
+  <canvas id="scene" width="1920" height="1080" aria-hidden="true"></canvas>
+
+  <h1 class="title">Ulsan College Christmas Market 2026 <span class="dash">—</span> <span class="gold">Wish Tree</span></h1>
+
+  <aside class="qr-panel">
+    <div class="qr-box"><img src="/wt/qr.svg" alt="QR code to make a wish" width="300" height="300"></div>
+    <p class="scan">Scan &amp; make a wish!<span lang="ko">스캔하고 소원을 빌어보세요!</span></p>
+    <p class="url">uc-christmas-market.onrender.com/wish</p>
+    <p class="count" id="count">🎄 0 wishes on our tree</p>
+  </aside>
+
+  <div class="card" id="card" aria-live="polite">
+    <p class="card-name" id="card-name"></p>
+    <p class="card-text" id="card-text"></p>
+  </div>
+
+  <p class="empty" id="empty" hidden>Be the first to hang a wish! 🎄<span lang="ko">첫 번째 소원을 달아 주세요!</span></p>
+
+  <button class="fs" id="fs" type="button" aria-label="Full screen (F)" title="Full screen (F)">⛶</button>
+</div>
+</body>
+</html>

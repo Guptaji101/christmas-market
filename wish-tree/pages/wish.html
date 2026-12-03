@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Make a Christmas wish · 크리스마스 소원 · UC Christmas Market</title>
+<meta name="description" content="Make a Christmas wish and watch it appear on the big screen at the UC Christmas Market.">
+<meta name="theme-color" content="#0F3D2E">
+<link rel="icon" href="/wt/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="/wt/wish.css">
+<script src="/wt/wish.js" defer></script>
+</head>
+<body>
+<main class="wrap">
+  <header class="head">
+    <a class="back" href="https://uc-christmas-market.onrender.com/">← UC Christmas Market</a>
+    <p class="kicker">Digital Wish Tree <span lang="ko">· 디지털 소원 나무</span></p>
+    <h1>Make a Christmas wish <span class="ko" lang="ko">크리스마스 소원을 빌어보세요</span></h1>
+  </header>
+
+  <form id="wish-form" class="card" novalidate>
+    <div class="field">
+      <label for="name">
+        <span>First name or nickname <em>(optional)</em></span>
+        <span class="ko" lang="ko">이름 또는 닉네임 (선택)</span>
+      </label>
+      <input id="name" name="name" type="text" maxlength="20" autocomplete="nickname" enterkeyhint="next" placeholder="Anonymous / 익명">
+    </div>
+
+    <div class="field">
+      <label for="wish">
+        <span>Your wish</span>
+        <span class="ko" lang="ko">나의 소원</span>
+      </label>
+      <textarea id="wish" name="wish" rows="4" maxlength="100" required placeholder="My Christmas wish is… / 나의 크리스마스 소원은…"></textarea>
+      <div class="counter" id="counter" aria-live="polite">0 / 100</div>
+    </div>
+
+    <fieldset class="field">
+      <legend>
+        <span>Ornament colour</span>
+        <span class="ko" lang="ko">오너먼트 색깔</span>
+      </legend>
+      <div class="swatches">
+        <label class="swatch"><input type="radio" name="color" value="red" checked><span class="dot red"></span><span class="sw-label">Red<br><span lang="ko">빨강</span></span></label>
+        <label class="swatch"><input type="radio" name="color" value="gold"><span class="dot gold"></span><span class="sw-label">Gold<br><span lang="ko">금색</span></span></label>
+        <label class="swatch"><input type="radio" name="color" value="green"><span class="dot green"></span><span class="sw-label">Green<br><span lang="ko">초록</span></span></label>
+        <label class="swatch"><input type="radio" name="color" value="silver"><span class="dot silver"></span><span class="sw-label">Silver<br><span lang="ko">은색</span></span></label>
+        <label class="swatch"><input type="radio" name="color" value="blue"><span class="dot blue"></span><span class="sw-label">Blue<br><span lang="ko">파랑</span></span></label>
+      </div>
+    </fieldset>
+
+    <div class="hp" aria-hidden="true">
+      <label for="website">Leave this empty</label>
+      <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+    </div>
+
+    <p class="note">Your wish will appear on the big screen after a quick check. Please be kind! 💚<span class="ko" lang="ko">확인 후 큰 화면에 표시됩니다.</span></p>
+    <p class="error" id="error" role="alert" hidden></p>
+    <button class="btn" type="submit" id="submit">Hang my wish 🎄 <span class="btn-ko" lang="ko">소원 달기</span></button>
+  </form>
+
+  <section class="card done" id="done" hidden tabindex="-1" aria-live="polite">
+    <div class="burst" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="done-ornament" id="done-ornament" aria-hidden="true"></div>
+    <h2>Your wish is on its way to the tree! ✨<span class="ko" lang="ko">소원이 트리로 가고 있어요!</span></h2>
+    <p class="done-text">Look for it on the big screen in the auditorium.<span class="ko" lang="ko">강당의 큰 화면에서 찾아보세요.</span></p>
+    <button class="btn btn-light" type="button" id="again">Make another wish <span class="btn-ko" lang="ko">소원 하나 더 빌기</span></button>
+  </section>
+
+  <p class="credit">Website by <strong>Aman Gupta</strong></p>
+</main>
+</body>
+</html>

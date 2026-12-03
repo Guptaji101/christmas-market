@@ -1,0 +1,77 @@
+# Words that send a wish to "Pending" (it is never shown until you approve it).
+# One word or phrase per line. Lines starting with # are ignored. Case does not matter.
+# Spaces, dots and dashes inside a word are ignored when checking, so "s h i t" or "시-발" still match.
+# Add or remove lines freely, then redeploy.
+
+# ---- English ----
+fuck
+fck
+fuk
+shit
+bitch
+bastard
+asshole
+dick
+pussy
+cunt
+slut
+whore
+nigger
+nigga
+faggot
+retard
+rape
+porn
+sex
+nude
+nazi
+kill yourself
+kys
+die
+hate you
+stupid
+idiot
+dumbass
+motherfucker
+wtf
+stfu
+
+# ---- Korean / 한국어 ----
+시발
+씨발
+씨바
+시바
+씨팔
+시팔
+ㅅㅂ
+ㅆㅂ
+ㅅ ㅂ
+병신
+ㅂㅅ
+븅신
+개새끼
+개새
+새끼
+좆
+존나
+졸라
+ㅈㄴ
+미친놈
+미친년
+미친새끼
+지랄
+ㅈㄹ
+닥쳐
+꺼져
+엿먹어
+썅
+염병
+엠창
+애미
+애비
+느금마
+섹스
+야동
+자살
+죽어
+죽여

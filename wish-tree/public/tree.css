@@ -1,0 +1,76 @@
+/* /tree — big screen, poster style: red #B5121B/#8E0E15, green #184F30, gold #F2C14E, cream #FFF8EC, Lora. */
+:root {
+  --red: #B5121B; --red-dark: #8E0E15; --green: #184F30; --gold: #F2C14E; --cream: #FFF8EC;
+  --wish-font: 'Noto Sans', 'Noto Sans KR', 'Noto Sans Devanagari', 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+}
+html, body { margin: 0; height: 100%; overflow: hidden; background: #3A0508; }
+body { cursor: none; }
+body.show-cursor { cursor: default; }
+
+/* Everything is laid out on a fixed 1920x1080 stage, scaled to fit any screen. */
+.stage {
+  position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px;
+  transform-origin: 0 0; overflow: hidden; background: var(--red-dark);
+  color: var(--cream); font-family: var(--wish-font);
+}
+#scene { position: absolute; inset: 0; width: 1920px; height: 1080px; display: block; }
+
+.title {
+  position: absolute; top: 26px; left: 0; right: 0; margin: 0; text-align: center;
+  font: 700 56px/1.15 'Lora', 'Noto Serif', serif; color: var(--cream);
+  text-shadow: 0 3px 18px rgba(0, 0, 0, .45);
+}
+.title .gold { color: var(--gold); }
+.title .dash { color: rgba(255, 248, 236, .6); }
+
+.qr-panel {
+  position: absolute; left: 60px; top: 190px; width: 380px;
+  padding: 30px 28px 26px; border-radius: 34px; text-align: center;
+  background: rgba(24, 79, 48, .92); border: 4px solid var(--gold);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .4);
+}
+.qr-box { width: 300px; height: 300px; margin: 0 auto; padding: 12px; border-radius: 20px; background: #FFFFFF; box-sizing: content-box; }
+.qr-box img { display: block; width: 300px; height: 300px; }
+.scan { margin: 22px 0 0; font: 700 40px/1.15 'Lora', serif; color: var(--cream); }
+.scan span { display: block; margin-top: 8px; font: 700 28px/1.3 'Noto Sans KR', sans-serif; color: var(--gold); }
+.url { margin: 14px 0 0; font: 500 19px/1.3 'Noto Sans', sans-serif; color: rgba(255, 248, 236, .85); word-break: break-all; }
+.count {
+  margin: 22px 0 0; padding: 14px 10px; border-radius: 18px; background: rgba(0, 0, 0, .25);
+  font: 700 34px/1.2 'Lora', 'Noto Sans', serif; color: var(--gold);
+}
+
+.card {
+  position: absolute; left: 1290px; top: 300px; width: 570px; box-sizing: border-box;
+  padding: 34px 38px; border-radius: 34px; background: var(--cream); color: #3A0A0E;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .45); border: 5px solid var(--gold);
+  opacity: 0; transform: translateY(24px) scale(.96);
+  transition: opacity .7s ease, transform .7s ease, top .5s ease;
+}
+.card.show { opacity: 1; transform: none; }
+/* speech-bubble tail pointing at the tree */
+.card::before {
+  content: ''; position: absolute; left: -34px; top: var(--tail, 80px); width: 0; height: 0;
+  border: 18px solid transparent; border-right: 18px solid var(--gold); border-left: 0;
+  transform: translateY(-50%); border-top-width: 22px; border-bottom-width: 22px;
+}
+.card::after {
+  content: ''; position: absolute; left: -24px; top: var(--tail, 80px); width: 0; height: 0;
+  border: 15px solid transparent; border-right: 15px solid var(--cream); border-left: 0;
+  transform: translateY(-50%); border-top-width: 17px; border-bottom-width: 17px;
+}
+.card-name { margin: 0 0 10px; font: 700 34px/1.25 var(--wish-font); color: var(--red); overflow-wrap: anywhere; }
+.card-text { margin: 0; font: 700 48px/1.3 var(--wish-font); overflow-wrap: anywhere; }
+.card-text.long { font-size: 44px; }
+
+.empty {
+  position: absolute; left: 1290px; top: 420px; width: 570px; margin: 0; text-align: center;
+  font: 700 44px/1.3 'Lora', serif; color: var(--cream);
+}
+.empty span { display: block; margin-top: 10px; font: 700 32px/1.3 'Noto Sans KR', sans-serif; color: var(--gold); }
+
+.fs {
+  position: absolute; right: 14px; bottom: 14px; width: 54px; height: 54px; border-radius: 14px;
+  border: 0; background: rgba(0, 0, 0, .35); color: var(--cream); font-size: 30px; cursor: pointer;
+  opacity: 0; transition: opacity .3s;
+}
+.fs:hover, .fs:focus-visible, body.show-cursor .fs { opacity: .8; }
