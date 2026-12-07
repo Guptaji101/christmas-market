@@ -55,4 +55,7 @@ input[type="password"] { width: 100%; padding: 14px; border: 2px solid #CFD8D3; 
 .act-hide { background: #F2E6CF; color: var(--ink); }
 .act-delete { background: #FDE3E6; color: #8C0D23; }
 .act[disabled] { opacity: .5; }
+/* second tap needed to confirm (delete / clear) */
+.act-delete.armed, #clear.armed { background: #C8102E; color: #FFF; border-color: #C8102E; animation: pulse 1s ease-in-out infinite; }
+@keyframes pulse { 50% { filter: brightness(1.15); } }
 .empty { padding: 30px; text-align: center; color: var(--muted); }
