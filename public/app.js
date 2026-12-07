@@ -261,20 +261,56 @@
       box.appendChild(soon);
       return;
     }
-    var ul = document.createElement('ul');
-    ul.className = 'price-list';
-    items.forEach(function (item) {
-      var li = document.createElement('li');
-      var name = document.createElement('span');
-      name.textContent = localName(item.name);
-      var price = document.createElement('span');
-      price.className = 'price';
-      price.textContent = item.price || '';
-      li.appendChild(name);
-      li.appendChild(price);
-      ul.appendChild(li);
+    var sectioned = items.some(function (entry) { return entry && entry.items; });
+    var groups = sectioned ? items : [{ items: items }];
+    groups.forEach(function (group) {
+      var section = document.createElement('div');
+      section.className = 'menu-section';
+      if (group.title) {
+        var heading = document.createElement('h3');
+        heading.className = 'menu-heading';
+        heading.textContent = localName(group.title);
+        section.appendChild(heading);
+      }
+      var ul = document.createElement('ul');
+      ul.className = 'price-list';
+      (group.items || []).forEach(function (item) {
+        var li = document.createElement('li');
+        if (item.featured) li.className = 'featured';
+        var label = document.createElement('div');
+        label.className = 'item-label';
+        var name = document.createElement('span');
+        name.className = 'item-name';
+        name.textContent = localName(item.name);
+        label.appendChild(name);
+        if (item.desc) {
+          var desc = document.createElement('span');
+          desc.className = 'item-desc';
+          desc.textContent = localName(item.desc);
+          label.appendChild(desc);
+        }
+        var price = document.createElement('span');
+        price.className = 'price';
+        price.textContent = localName(item.price);
+        li.appendChild(label);
+        li.appendChild(price);
+        ul.appendChild(li);
+      });
+      section.appendChild(ul);
+      (group.notes || []).forEach(function (note) {
+        var p = document.createElement('p');
+        p.className = 'menu-note';
+        p.textContent = localName(note);
+        section.appendChild(p);
+      });
+      box.appendChild(section);
     });
-    box.appendChild(ul);
+    (SITE.menuFooter || []).forEach(function (line) {
+      var p = document.createElement('p');
+      p.className = 'menu-foot';
+      p.textContent = localName(line);
+      box.appendChild(p);
+    });
   }
 
   /* ---------- Stamp Rally ---------- */
