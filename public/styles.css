@@ -353,6 +353,26 @@ html[lang="ne"] .panel-title { line-height: 1.4; }
 .price-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 14px 0; border-bottom: 2px dashed rgba(15, 61, 46, .25); font-size: 17px; }
 .price-list li:last-child { border-bottom: 0; }
 .price-list .price { font-weight: 800; white-space: nowrap; color: var(--red); }
+.menu-section + .menu-section { margin-top: 26px; }
+.menu-heading {
+  margin: 0 0 4px; padding-bottom: 8px; border-bottom: 3px solid var(--gold);
+  font-family: var(--font-display); font-weight: 800; font-size: 22px; line-height: 1.3; color: var(--red);
+}
+html[lang="ne"] .menu-heading { line-height: 1.5; }
+.item-label { display: grid; gap: 3px; min-width: 0; }
+.item-name { font-weight: 700; }
+.item-desc { font-size: 14.5px; line-height: 1.45; color: rgba(15, 61, 46, .78); }
+.price-list li.featured {
+  margin: 6px -12px; padding: 14px 12px; border-bottom: 0; border-radius: 14px;
+  background: rgba(242, 181, 68, .22); box-shadow: inset 0 0 0 2px rgba(242, 181, 68, .65);
+}
+.menu-note {
+  margin: 10px 0 0; padding: 10px 14px; border-radius: 12px;
+  background: rgba(200, 16, 46, .08); color: var(--ink); font-weight: 700; font-size: 15.5px; line-height: 1.45;
+}
+.menu-note + .menu-note { margin-top: 8px; }
+.menu-foot { margin: 14px 0 0; font-weight: 700; font-size: 15.5px; line-height: 1.5; }
+.menu-section ~ .menu-foot:first-of-type { margin-top: 26px; padding-top: 16px; border-top: 2px dashed rgba(15, 61, 46, .25); }
 
 /* ---------- Footer ---------- */
 .footer {

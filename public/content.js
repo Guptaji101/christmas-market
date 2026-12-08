@@ -18,13 +18,68 @@ window.SITE = {
   // (Ulsan College West Campus, 57 Daehak-ro, Nam-gu, Ulsan).
   mapUrl: 'https://map.kakao.com/link/search/' + encodeURIComponent('울산 남구 대학로 57'),
 
-  // PRICE MENU: one line per item (prices from last year's market).
+  // PRICE MENU, in sections. Each item has a name, an optional desc (small text) and a price.
+  // A price can be plain text like '₩2,000', or four languages like { en: 'Free', ko: '무료', ... }.
+  // `notes` are the deal lines under a section; `featured: true` highlights an item.
   // Leave the list empty [] to show "Coming soon" instead.
   menu: [
-    { price: '₩10,000', name: { en: 'Large gift tin', ko: '큰 선물 틴', vi: 'Hộp thiếc quà lớn', ne: 'ठूलो उपहार टिन' } },
-    { price: '₩5,000', name: { en: 'Small gift tin', ko: '작은 선물 틴', vi: 'Hộp thiếc quà nhỏ', ne: 'सानो उपहार टिन' } },
-    { price: '₩1,000', name: { en: 'Cookie bag or large chocolate bag', ko: '쿠키 봉지 또는 큰 초콜릿 봉지', vi: 'Túi bánh quy hoặc túi sô-cô-la lớn', ne: 'कुकी झोला वा ठूलो चकलेट झोला' } },
-    { price: '₩2,000', name: { en: 'Assorted bag (pick any 5 items)', ko: '모둠 봉지 (원하는 5개 골라 담기)', vi: 'Túi tự chọn (chọn 5 món bất kỳ)', ne: 'मिश्रित झोला (जुनसुकै ५ वटा छान्नुहोस्)' } },
+    {
+      title: { en: '📸 Photo prints', ko: '📸 사진 인화', vi: '📸 In ảnh', ne: '📸 फोटो प्रिन्ट' },
+      items: [
+        { price: '₩2,000', name: { en: 'Simple print', ko: '기본 인화', vi: 'In ảnh thường', ne: 'साधारण प्रिन्ट' } },
+        { price: '₩5,000', name: { en: 'Customized print', ko: '꾸미기 인화', vi: 'In ảnh theo yêu cầu', ne: 'कस्टमाइज्ड प्रिन्ट' },
+          desc: { en: 'Frame, name, message, Christmas card or AI style', ko: '프레임 · 이름 · 메시지 · 크리스마스 카드 · AI 스타일', vi: 'Khung, tên, lời nhắn, thiệp Giáng Sinh hoặc phong cách AI', ne: 'फ्रेम, नाम, सन्देश, क्रिसमस कार्ड वा AI शैली' } },
+      ],
+      notes: [
+        { en: '🎁 Print 5 → 1 free treat (hot chocolate, a chocolate or a Surprise Sack)', ko: '🎁 5장 인화 → 간식 1개 무료 (핫초코, 초콜릿 또는 서프라이즈 주머니)', vi: '🎁 In 5 ảnh → tặng 1 món (ca cao nóng, sô-cô-la hoặc Túi bất ngờ)', ne: '🎁 ५ वटा प्रिन्ट → १ मिठाइ निःशुल्क (हट चकलेट, चकलेट वा सरप्राइज झोला)' },
+        { en: '🎁 Print 10 → 1 extra photo (simple or customized) + 1 free treat', ko: '🎁 10장 인화 → 사진 1장 추가 (기본 또는 꾸미기) + 간식 1개 무료', vi: '🎁 In 10 ảnh → tặng thêm 1 ảnh (thường hoặc theo yêu cầu) + 1 món', ne: '🎁 १० वटा प्रिन्ट → १ थप फोटो (साधारण वा कस्टमाइज्ड) + १ मिठाइ निःशुल्क' },
+        { en: 'Simple and customized prints count together.', ko: '기본 인화와 꾸미기 인화 모두 합산돼요.', vi: 'Ảnh thường và ảnh theo yêu cầu được tính chung.', ne: 'साधारण र कस्टमाइज्ड दुवै प्रिन्ट सँगै गनिन्छन्।' },
+      ],
+    },
+    {
+      title: { en: '☕ Treats', ko: '☕ 간식', vi: '☕ Đồ ăn & thức uống', ne: '☕ मिठाइ र पेय' },
+      items: [
+        { price: '₩1,000', name: { en: 'Hot chocolate', ko: '핫초코', vi: 'Ca cao nóng', ne: 'हट चकलेट' },
+          desc: { en: 'With free marshmallow dipping', ko: '마시멜로 디핑 무료', vi: 'Miễn phí nhúng kẹo dẻo', ne: 'मार्शमेलो डिपिङ निःशुल्क' } },
+        { price: '₩1,000', name: { en: 'Big chocolate', ko: '큰 초콜릿', vi: 'Sô-cô-la lớn', ne: 'ठूलो चकलेट' } },
+        { price: '₩1,000', name: { en: 'Chocolate twin pack (2 pieces)', ko: '초콜릿 2개입', vi: 'Gói 2 viên sô-cô-la', ne: 'चकलेट जोडी प्याक (२ वटा)' },
+          desc: { en: 'Or 1 piece for ₩500', ko: '1개만 사면 ₩500', vi: 'Hoặc 1 viên giá ₩500', ne: 'वा १ वटा ₩500 मा' } },
+        { price: '₩2,000', name: { en: "Santa's Surprise Sack 🎅", ko: '산타의 서프라이즈 주머니 🎅', vi: 'Túi bất ngờ của ông già Noel 🎅', ne: 'सान्ताको सरप्राइज झोला 🎅' },
+          desc: { en: 'A surprise Christmas decoration inside. Only Santa knows what!', ko: '크리스마스 장식 소품이 깜짝 선물로 들어 있어요. 무엇일지는 산타만 알아요!', vi: 'Bên trong là một món đồ trang trí Giáng Sinh bất ngờ. Chỉ ông già Noel mới biết!', ne: 'भित्र एउटा अचम्मको क्रिसमस सजावट। के हो, सान्तालाई मात्र थाहा छ!' } },
+      ],
+    },
+    {
+      title: { en: '🎁 Gift boxes', ko: '🎁 선물 상자', vi: '🎁 Hộp quà', ne: '🎁 उपहार बाकस' },
+      items: [
+        { price: '₩1,000', name: { en: 'Classic Gift Box', ko: '클래식 선물 상자', vi: 'Hộp quà Classic', ne: 'क्लासिक उपहार बाकस' } },
+        { price: '₩2,000', name: { en: 'Deluxe Gift Box', ko: '디럭스 선물 상자', vi: 'Hộp quà Deluxe', ne: 'डिलक्स उपहार बाकस' } },
+        { price: '₩10,000', featured: true, name: { en: '⭐ Limited Edition Advent Calendar', ko: '⭐ 한정판 어드벤트 캘린더', vi: '⭐ Lịch Mùa Vọng bản giới hạn', ne: '⭐ सीमित संस्करण एडभेन्ट क्यालेन्डर' },
+          desc: { en: 'Only 6! 24 little boxes of premium dark and white chocolates, one for each day until Christmas Eve.', ko: '단 6개! 프리미엄 다크·화이트 초콜릿이 담긴 24칸 상자. 크리스마스이브까지 하루에 한 칸씩 열어 보세요.', vi: 'Chỉ có 6 hộp! 24 ô nhỏ đựng sô-cô-la đen và trắng cao cấp, mỗi ngày mở một ô cho đến đêm Giáng Sinh.', ne: 'केवल ६ वटा! प्रिमियम डार्क र ह्वाइट चकलेटका २४ साना बाकस, क्रिसमस इभसम्म दिनको एउटा खोल्नुहोस्।' } },
+      ],
+    },
+    {
+      title: { en: '🛍️ Goodie bag', ko: '🛍️ 구디백', vi: '🛍️ Túi quà', ne: '🛍️ गुडी झोला' },
+      items: [
+        { price: '₩10,000', featured: true, name: { en: 'DIY Christmas Goodie Bag', ko: 'DIY 크리스마스 구디백', vi: 'Túi quà Giáng Sinh tự trang trí', ne: 'DIY क्रिसमस गुडी झोला' },
+          desc: { en: 'Decorate a premium cream paper bag with stickers and pens. It comes with one of every chocolate and cookie at the market, plus 1 free simple print of a photo from your phone.', ko: '스티커와 펜으로 프리미엄 크림색 쇼핑백을 꾸며 보세요. 마켓의 모든 초콜릿과 쿠키가 하나씩 들어 있고, 휴대폰 사진 1장도 무료로 인화해 드려요.', vi: 'Trang trí túi giấy màu kem cao cấp bằng sticker và bút. Bên trong có mỗi loại sô-cô-la và bánh quy của chợ một chiếc, kèm 1 ảnh in thường miễn phí từ điện thoại của bạn.', ne: 'स्टिकर र कलमले प्रिमियम क्रिम रङको कागजको झोला सजाउनुहोस्। भित्र बजारका हरेक चकलेट र कुकी एक-एक वटा, साथै तपाईंको फोनबाट १ साधारण फोटो प्रिन्ट निःशुल्क।' } },
+      ],
+    },
+    {
+      title: { en: '✨ Free for everyone', ko: '✨ 모두 무료', vi: '✨ Miễn phí cho mọi người', ne: '✨ सबैका लागि निःशुल्क' },
+      items: [
+        { price: { en: 'Free', ko: '무료', vi: 'Miễn phí', ne: 'निःशुल्क' }, name: { en: 'Candy canes 🍬', ko: '캔디케인 🍬', vi: 'Kẹo gậy 🍬', ne: 'क्यान्डी केन 🍬' } },
+        { price: { en: 'Free', ko: '무료', vi: 'Miễn phí', ne: 'निःशुल्क' }, name: { en: 'Cookies & cookie decorating 🍪', ko: '쿠키 & 쿠키 꾸미기 🍪', vi: 'Bánh quy & trang trí bánh quy 🍪', ne: 'कुकी र कुकी सजावट 🍪' } },
+        { price: { en: 'Free', ko: '무료', vi: 'Miễn phí', ne: 'निःशुल्क' }, name: { en: 'Chocolate decorating (chocolate pens & sprinkles)', ko: '초콜릿 꾸미기 (초코펜 · 스프링클)', vi: 'Trang trí sô-cô-la (bút sô-cô-la & cốm màu)', ne: 'चकलेट सजावट (चकलेट पेन र स्प्रिङ्कल)' } },
+        { price: { en: 'Free', ko: '무료', vi: 'Miễn phí', ne: 'निःशुल्क' }, name: { en: 'Card making 💌', ko: '카드 만들기 💌', vi: 'Làm thiệp 💌', ne: 'कार्ड बनाउने 💌' } },
+        { price: { en: 'Free', ko: '무료', vi: 'Miễn phí', ne: 'निःशुल्क' }, name: { en: 'Marshmallow dipping', ko: '마시멜로 디핑', vi: 'Nhúng kẹo dẻo', ne: 'मार्शमेलो डिपिङ' } },
+      ],
+    },
+  ],
+
+  // Small lines shown under the price menu.
+  menuFooter: [
+    { en: '🏪 Student stalls: price at the stall', ko: '🏪 학생 부스: 가격은 부스에서 확인하세요', vi: '🏪 Gian hàng sinh viên: xem giá tại gian hàng', ne: '🏪 विद्यार्थी स्टल: मूल्य स्टलमै हेर्नुहोस्' },
+    { en: '💳 Payment: cash or bank transfer', ko: '💳 결제: 현금 또는 계좌이체', vi: '💳 Thanh toán: tiền mặt hoặc chuyển khoản', ne: '💳 भुक्तानी: नगद वा बैंक ट्रान्सफर' },
   ],
 
   // STAMP RALLY PRIZE: change this text when the prize is decided.
@@ -135,15 +190,15 @@ window.I18N = {
     },
     act: {
       title: 'At the market',
-      cookie: { title: 'Cookie decorating', desc: 'Decorate your own Christmas cookies.' },
-      choc: { title: 'Chocolate making', desc: 'Try making your own chocolates.' },
-      craft: { title: 'Cards & crafts', desc: 'Make a card or your own Christmas souvenir.' },
+      cookie: { title: 'Cookie decorating', desc: 'Decorate a ready-made Christmas cookie with icing pens and sprinkles. Free!' },
+      choc: { title: 'Chocolate decorating', desc: 'Decorate your chocolate with chocolate pens and sprinkles. Decorating is free!' },
+      craft: { title: 'Cards & crafts', desc: 'Make a Christmas card for free, or your own Christmas souvenir.' },
       wish: { title: 'Wish tree', desc: 'Hang your own Christmas greeting.' },
-      cocoa: { title: 'Hot chocolate & snacks', desc: 'Marshmallow dipping, hot snacks and candy canes.' },
-      deals: { title: 'Set deals', desc: 'One price, lots of treats.' },
+      cocoa: { title: 'Hot chocolate & treats', desc: 'Hot chocolate with free marshmallow dipping, and free candy canes for everyone.' },
+      deals: { title: 'Set deals', desc: 'Photo print deals and the DIY Goodie Bag. See the price menu below!' },
       photo: {
         title: 'Photo printing',
-        desc: 'Print any photo! Add frames, names, messages or make it a Christmas card. Printed on the spot and yours to take home.',
+        desc: 'Print any photo! Add frames, names, messages or make it a Christmas card. Print 5 and get a free treat; print 10 and get an extra photo and a treat free.',
       },
     },
     menu: {
@@ -164,7 +219,7 @@ window.I18N = {
       tablesTitle: 'The 7 stamp tables',
       tables: {
         cookie: 'Cookie decorating',
-        choc: 'Chocolate making',
+        choc: 'Chocolate decorating',
         card: 'Card making',
         craft: 'Craft building',
         wish: 'Wish tree',
@@ -268,15 +323,15 @@ window.I18N = {
     },
     act: {
       title: '마켓에서 즐길 거리',
-      cookie: { title: '쿠키 꾸미기', desc: '나만의 크리스마스 쿠키를 꾸며 보세요.' },
-      choc: { title: '초콜릿 만들기', desc: '직접 초콜릿을 만들어 보세요.' },
-      craft: { title: '카드 & 공예', desc: '카드나 나만의 크리스마스 기념품을 만들어 보세요.' },
+      cookie: { title: '쿠키 꾸미기', desc: '아이싱 펜과 스프링클로 크리스마스 쿠키를 꾸며 보세요. 무료!' },
+      choc: { title: '초콜릿 꾸미기', desc: '초코펜과 스프링클로 초콜릿을 꾸며 보세요. 꾸미기는 무료!' },
+      craft: { title: '카드 & 공예', desc: '크리스마스 카드는 무료로 만들 수 있어요. 나만의 크리스마스 기념품도 만들어 보세요.' },
       wish: { title: '소원 나무', desc: '나만의 크리스마스 인사를 걸어 보세요.' },
-      cocoa: { title: '핫초코 & 간식', desc: '마시멜로 디핑, 따뜻한 간식, 캔디케인.' },
-      deals: { title: '세트 할인', desc: '한 가격에 다양한 간식을!' },
+      cocoa: { title: '핫초코 & 간식', desc: '마시멜로 디핑이 무료인 핫초코, 그리고 모두에게 캔디케인 무료!' },
+      deals: { title: '세트 할인', desc: '사진 인화 혜택과 DIY 구디백. 아래 가격표를 확인하세요!' },
       photo: {
         title: '사진 인화',
-        desc: '어떤 사진이든 인화해 드려요! 프레임, 이름, 메시지를 넣거나 크리스마스 카드로 만들어 보세요. 현장에서 바로 인화해 가져가실 수 있어요.',
+        desc: '어떤 사진이든 인화해 드려요! 프레임, 이름, 메시지를 넣거나 크리스마스 카드로 만들어 보세요. 5장 인화하면 간식 1개, 10장 인화하면 사진 1장과 간식 1개가 무료!',
       },
     },
     menu: {
@@ -297,7 +352,7 @@ window.I18N = {
       tablesTitle: '스탬프 테이블 7곳',
       tables: {
         cookie: '쿠키 꾸미기',
-        choc: '초콜릿 만들기',
+        choc: '초콜릿 꾸미기',
         card: '카드 만들기',
         craft: '공예 만들기',
         wish: '소원 나무',
@@ -401,15 +456,15 @@ window.I18N = {
     },
     act: {
       title: 'Có gì tại chợ',
-      cookie: { title: 'Trang trí bánh quy', desc: 'Tự tay trang trí bánh quy Giáng Sinh.' },
-      choc: { title: 'Làm sô-cô-la', desc: 'Thử tự làm sô-cô-la của riêng bạn.' },
-      craft: { title: 'Thiệp & thủ công', desc: 'Làm thiệp hoặc quà lưu niệm Giáng Sinh.' },
+      cookie: { title: 'Trang trí bánh quy', desc: 'Trang trí bánh quy Giáng Sinh làm sẵn bằng bút kem và cốm màu. Miễn phí!' },
+      choc: { title: 'Trang trí sô-cô-la', desc: 'Trang trí sô-cô-la bằng bút sô-cô-la và cốm màu. Trang trí miễn phí!' },
+      craft: { title: 'Thiệp & thủ công', desc: 'Làm thiệp Giáng Sinh miễn phí, hoặc tự làm quà lưu niệm Giáng Sinh.' },
       wish: { title: 'Cây điều ước', desc: 'Treo lời chúc Giáng Sinh của bạn.' },
-      cocoa: { title: 'Ca cao nóng & đồ ăn', desc: 'Nhúng kẹo dẻo, đồ ăn nóng và kẹo gậy.' },
-      deals: { title: 'Combo ưu đãi', desc: 'Một giá, nhiều món ngon.' },
+      cocoa: { title: 'Ca cao nóng & đồ ăn', desc: 'Ca cao nóng kèm nhúng kẹo dẻo miễn phí, và kẹo gậy miễn phí cho mọi người.' },
+      deals: { title: 'Combo ưu đãi', desc: 'Ưu đãi in ảnh và Túi quà tự trang trí. Xem bảng giá bên dưới!' },
       photo: {
         title: 'In ảnh',
-        desc: 'In bất kỳ bức ảnh nào! Thêm khung, tên, lời nhắn hoặc làm thành thiệp Giáng Sinh. In ngay tại chỗ để bạn mang về.',
+        desc: 'In bất kỳ bức ảnh nào! Thêm khung, tên, lời nhắn hoặc làm thành thiệp Giáng Sinh. In 5 ảnh được tặng 1 món; in 10 ảnh được tặng thêm 1 ảnh và 1 món.',
       },
     },
     menu: {
@@ -430,7 +485,7 @@ window.I18N = {
       tablesTitle: '7 bàn đóng dấu',
       tables: {
         cookie: 'Trang trí bánh quy',
-        choc: 'Làm sô-cô-la',
+        choc: 'Trang trí sô-cô-la',
         card: 'Làm thiệp',
         craft: 'Làm đồ thủ công',
         wish: 'Cây điều ước',
@@ -534,15 +589,15 @@ window.I18N = {
     },
     act: {
       title: 'बजारमा के-के छ',
-      cookie: { title: 'कुकी सजावट', desc: 'आफ्नै क्रिसमस कुकी सजाउनुहोस्।' },
-      choc: { title: 'चकलेट बनाउने', desc: 'आफैं चकलेट बनाएर हेर्नुहोस्।' },
-      craft: { title: 'कार्ड र हस्तकला', desc: 'कार्ड वा क्रिसमस सम्झनाको चिनो बनाउनुहोस्।' },
+      cookie: { title: 'कुकी सजावट', desc: 'तयारी क्रिसमस कुकीलाई आइसिङ पेन र स्प्रिङ्कलले सजाउनुहोस्। निःशुल्क!' },
+      choc: { title: 'चकलेट सजावट', desc: 'चकलेट पेन र स्प्रिङ्कलले आफ्नो चकलेट सजाउनुहोस्। सजावट निःशुल्क!' },
+      craft: { title: 'कार्ड र हस्तकला', desc: 'क्रिसमस कार्ड निःशुल्क बनाउनुहोस्, वा आफ्नै क्रिसमस सम्झनाको चिनो बनाउनुहोस्।' },
       wish: { title: 'इच्छा रूख', desc: 'आफ्नो क्रिसमस शुभकामना झुन्ड्याउनुहोस्।' },
-      cocoa: { title: 'हट चकलेट र खाजा', desc: 'मार्शमेलो डिपिङ, तातो खाजा र क्यान्डी केन।' },
-      deals: { title: 'सेट अफर', desc: 'एउटै मूल्यमा धेरै मिठाइ।' },
+      cocoa: { title: 'हट चकलेट र मिठाइ', desc: 'निःशुल्क मार्शमेलो डिपिङसहित हट चकलेट, र सबैका लागि निःशुल्क क्यान्डी केन।' },
+      deals: { title: 'सेट अफर', desc: 'फोटो प्रिन्ट अफर र DIY गुडी झोला। तलको मूल्य सूची हेर्नुहोस्!' },
       photo: {
         title: 'फोटो प्रिन्ट',
-        desc: 'जुनसुकै फोटो प्रिन्ट गर्नुहोस्! फ्रेम, नाम, सन्देश थप्नुहोस् वा क्रिसमस कार्ड बनाउनुहोस्। त्यहीँ प्रिन्ट हुन्छ, अनि घर लैजान पाउनुहुन्छ।',
+        desc: 'जुनसुकै फोटो प्रिन्ट गर्नुहोस्! फ्रेम, नाम, सन्देश थप्नुहोस् वा क्रिसमस कार्ड बनाउनुहोस्। ५ वटा प्रिन्टमा १ मिठाइ, १० वटा प्रिन्टमा १ थप फोटो र १ मिठाइ निःशुल्क।',
       },
     },
     menu: {
@@ -563,7 +618,7 @@ window.I18N = {
       tablesTitle: '७ स्ट्याम्प टेबल',
       tables: {
         cookie: 'कुकी सजावट',
-        choc: 'चकलेट बनाउने',
+        choc: 'चकलेट सजावट',
         card: 'कार्ड बनाउने',
         craft: 'हस्तकला निर्माण',
         wish: 'इच्छा रूख',
