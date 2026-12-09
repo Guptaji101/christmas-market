@@ -60,6 +60,8 @@ const codePoints = (s) => Array.from(s).length;
 function clean(input, max) {
   if (typeof input !== 'string') return '';
   return input
+    // Broken characters: half of an emoji (lone surrogate) or the "�" replacement mark.
+    .replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]|�/g, '')
     .normalize('NFC')
     .replace(new RegExp('[\u0000-\u0008\u000B-\u001F\u007F\u200B-\u200D\u2028\u2029\u202A-\u202E\u2066-\u2069]', 'g'), '')
     .replace(/\s+/g, ' ')

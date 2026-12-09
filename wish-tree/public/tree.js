@@ -442,8 +442,10 @@
 
   function showCard(o, isNew) {
     highlight = o; cardIsNew = isNew;
-    cardName.textContent = (o.name || 'Anonymous') + ':';
-    cardText.textContent = o.text;
+    // Hide "�" (a character that was broken on the visitor's phone) in wishes saved before the server fix.
+    var fix = function (s) { return String(s || '').replace(/�/g, '').trim(); };
+    cardName.textContent = (fix(o.name) || 'Anonymous') + ':';
+    cardText.textContent = fix(o.text);
     cardText.classList.toggle('long', Array.from(o.text).length > 60);
     card.classList.add('show');
     var h = card.offsetHeight || 260;
