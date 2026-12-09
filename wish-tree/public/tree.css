@@ -33,9 +33,9 @@ body.show-cursor { cursor: default; }
 .qr-box img { display: block; width: 300px; height: 300px; }
 .scan { margin: 22px 0 0; font: 700 40px/1.15 'Lora', serif; color: var(--cream); }
 .scan span { display: block; margin-top: 8px; font: 700 28px/1.3 'Noto Sans KR', sans-serif; color: var(--gold); }
-.url { margin: 14px 0 0; font: 500 19px/1.3 'Noto Sans', sans-serif; color: rgba(255, 248, 236, .85); word-break: break-all; }
+.url { margin: 14px 0 0; font: 500 17px/1.3 'Noto Sans', sans-serif; color: rgba(255, 248, 236, .85); white-space: nowrap; letter-spacing: -.2px; }
 .count {
-  margin: 22px 0 0; padding: 14px 10px; border-radius: 18px; background: rgba(0, 0, 0, .25);
+  margin: 22px 0 0; padding: 14px 16px; border-radius: 18px; background: rgba(0, 0, 0, .25); overflow: hidden;
   font: 700 30px/1.2 'Lora', 'Noto Sans', serif; color: var(--gold); white-space: nowrap;
 }
 

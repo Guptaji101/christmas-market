@@ -85,7 +85,7 @@
       var col = document.createElement('span'); col.textContent = '● ' + w.color; col.style.color = COLORS[w.color] || '';
       var time = document.createElement('span'); time.textContent = fmt(w.createdAt);
       meta.append(who, col, time);
-      if (w.flag) { var f = document.createElement('span'); f.className = 'flag'; f.textContent = w.flag === 'link' ? '⚠ contains a link' : '⚠ flagged word'; meta.append(f); }
+      if (w.flag) { var f = document.createElement('span'); f.className = 'flag'; f.textContent = { link: '⚠ link or contact info', spam: '⚠ looks like spam' }[w.flag] || '⚠ bad word'; meta.append(f); }
       if (w.isTest) { var tst = document.createElement('span'); tst.className = 'flag'; tst.textContent = 'test'; meta.append(tst); }
       var text = document.createElement('p'); text.className = 'text'; text.textContent = w.text;
       var actions = document.createElement('div'); actions.className = 'actions';

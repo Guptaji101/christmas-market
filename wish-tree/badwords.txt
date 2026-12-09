@@ -1,58 +1,115 @@
-# Words that send a wish to "Pending" (it is never shown until you approve it).
+# Words that send a wish to "Pending" (it is never shown on the tree until you approve it).
 # One word or phrase per line. Lines starting with # are ignored. Case does not matter.
-# Spaces, dots and dashes inside a word are ignored when checking, so "s h i t" or "시-발" still match.
-# Add or remove lines freely, then redeploy.
+# Latin/Devanagari/Arabic words match as whole words, so list each word form (fuck, fucking, ...).
+# Spaced-out, leet or stretched spellings ("f u c k", "sh1t", "fuuuck") still match.
+# Korean, Chinese, Japanese, Thai, Cyrillic words and emoji match anywhere, even with spaces/digits inside.
+# Avoid very short or everyday words that are also innocent (e.g. Korean 보지/자지 also mean "don't look/sleep").
 
 # ---- English ----
 fuck
+fucks
+fucked
+fucker
+fuckers
+fucking
+fuckin
+fuckoff
 fck
+fcking
 fuk
+fuq
+phuck
+motherfucker
 shit
+shits
+shitty
+shithead
+bullshit
+sht
 bitch
+bitches
+btch
 bastard
 asshole
+assholes
 dick
+dicks
+dickhead
+cock
+penis
+vagina
 pussy
 cunt
 slut
 whore
+boobs
+tits
+horny
+porn
+porno
+nsfw
+xxx
+sex
+sexy
+nude
+nudes
+rape
+raped
 nigger
 nigga
 faggot
+fag
 retard
-rape
-porn
-sex
-nude
+retarded
+chink
+gook
+kike
+spic
 nazi
+hitler
 kill yourself
+kill you
 kys
 die
 hate you
 stupid
 idiot
 dumbass
-motherfucker
 wtf
 stfu
+suck my
+jerk off
 
 # ---- Korean / 한국어 ----
 시발
 씨발
+씌발
+시빨
+씨빨
 씨바
 시바
 씨팔
 시팔
+십팔놈
+18놈
+18년
 ㅅㅂ
 ㅆㅂ
-ㅅ ㅂ
+십새
 병신
 ㅂㅅ
+ㅄ
 븅신
+등신
 개새끼
 개새
 새끼
+개같은
+개년
+개놈
 좆
+개좆
+좆같
 존나
 졸라
 ㅈㄴ
@@ -69,9 +126,258 @@ stfu
 엠창
 애미
 애비
+니애미
+니미
 느금마
+찐따
+후장
+빠구리
+따먹
 섹스
 야동
 자살
 죽어
 죽여
+ㅗ
+
+# ---- Vietnamese / Tiếng Việt ----
+địt
+đụ
+lồn
+cặc
+buồi
+đéo
+đĩ
+con đĩ
+đm
+đmm
+dm
+dmm
+đcm
+dcm
+dkm
+cmm
+clm
+vcl
+vkl
+clgt
+óc chó
+chó đẻ
+đồ chó
+địt mẹ
+đụ má
+đù má
+dit me
+du ma
+thằng ngu
+con ngu
+ngu như chó
+
+# ---- Nepali / नेपाली ----
+मुजी
+माचिक्ने
+चिक्ने
+रण्डी
+रन्डी
+लाडो
+पुती
+बेस्या
+muji
+machikne
+machikney
+puti
+chikne
+
+# ---- Hindi / Urdu (romanised too) ----
+मादरचोद
+बहनचोद
+भेनचोद
+चूतिया
+चुतिया
+भोसड़ी
+भोसडी
+गांडू
+गाण्डु
+लंड
+लौड़ा
+हरामी
+कमीना
+रंडी
+madarchod
+maderchod
+behenchod
+bhenchod
+chutiya
+chutiye
+bhosdi
+bhosdike
+gaand
+gandu
+lund
+lauda
+lavda
+harami
+kamina
+randi
+
+# ---- Chinese / 中文 ----
+操你
+肏
+傻逼
+傻屄
+煞笔
+他妈的
+你妈逼
+操你妈
+日你妈
+去死
+婊子
+贱人
+屌
+鸡巴
+草泥马
+狗日
+王八蛋
+混蛋
+白痴
+滚蛋
+
+# ---- Japanese / 日本語 ----
+死ね
+シネ
+殺す
+ころす
+くたばれ
+消えろ
+まんこ
+ちんこ
+ちんぽ
+クソ
+ブス
+きもい
+うざい
+ガイジ
+
+# ---- Russian / Uzbek / Mongolian / Kazakh (Cyrillic) ----
+хуй
+хуё
+хуе
+хуя
+пизд
+ебан
+ебат
+ебал
+ёбан
+долбоёб
+долбоеб
+бля
+сука
+суки
+мудак
+мудил
+пидор
+пидар
+шлюх
+гандон
+залуп
+жалаб
+қотоқ
+сикай
+сикам
+гичий
+новш
+
+# ---- Russian / Uzbek / Mongolian (Latin letters) ----
+suka
+blyat
+blyad
+pizda
+pizdec
+nahui
+mudak
+pidor
+jalab
+qotoq
+sikay
+sikaman
+onangni
+dalbayob
+dolbayob
+gichii
+novsh
+
+# ---- Spanish / Portuguese ----
+puta
+puto
+mierda
+pendejo
+cabron
+cabrón
+joder
+coño
+verga
+chinga
+chingada
+culero
+maricon
+maricón
+porra
+caralho
+buceta
+viado
+
+# ---- French / German ----
+merde
+putain
+salope
+connard
+connasse
+enculé
+pute
+scheisse
+scheiße
+arschloch
+hure
+fotze
+wichser
+schlampe
+
+# ---- Indonesian / Malay / Filipino / Turkish ----
+bangsat
+kontol
+memek
+ngentot
+bajingan
+goblok
+tolol
+anjing
+pukimak
+kimak
+putang ina
+putangina
+tangina
+gago
+ulol
+tarantado
+pakyu
+bobo
+amk
+orospu
+siktir
+
+# ---- Thai / ไทย ----
+เหี้ย
+ควย
+เย็ด
+สัส
+ไอ้สัตว์
+หน้าหี
+
+# ---- Arabic ----
+شرموطة
+منيوك
+كس امك
+عرص
+
+# ---- Emoji ----
+🖕
