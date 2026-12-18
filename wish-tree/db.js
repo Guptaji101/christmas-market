@@ -122,6 +122,11 @@ async function setStatus(id, status) {
   return true;
 }
 
+/** Marks a wish with a filter flag (used when a newer word list catches an older wish). */
+async function setFlag(id, flag) {
+  await run('UPDATE wishes SET flag = $1 WHERE id = $2', [flag, id]);
+}
+
 async function deleteWish(id) {
   await run('DELETE FROM wishes WHERE id = $1', [id]);
   await bumpVersion();
@@ -138,5 +143,5 @@ async function exportAll() {
 
 module.exports = {
   isPg, init, getSetting, setSetting, bumpVersion, insertWish, countRecent,
-  approvedForTree, allForAdmin, setStatus, deleteWish, deleteAll, exportAll,
+  approvedForTree, allForAdmin, setStatus, setFlag, deleteWish, deleteAll, exportAll,
 };

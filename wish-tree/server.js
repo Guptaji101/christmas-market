@@ -12,7 +12,7 @@ const path = require('node:path');
 const express = require('express');
 const QRCode = require('qrcode');
 const db = require('./db');
-const { flagFor } = require('./filter');
+const { flagFor, listVersion } = require('./filter');
 
 const PORT = Number(process.env.PORT) || 3000;
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '';
@@ -290,6 +290,21 @@ app.use((err, req, res, _next) => {
   res.status(500).json(bilingual('Something went wrong. Please try again.', '문제가 생겼어요. 다시 시도해 주세요.'));
 });
 
-db.init().then(() => {
+/* When badwords.txt changes, re-check wishes already on the tree: any that the new list catches
+   go back to "Pending" (off the public tree) so you can look at them again in /admin.
+   Runs once per word-list version, so wishes you re-approve afterwards stay approved. */
+async function recheckTree() {
+  const v = listVersion();
+  if ((await db.getSetting('filter_version', '')) === v) return;
+  let moved = 0;
+  for (const w of await db.approvedForTree()) {
+    const flag = flagFor(w.name, w.text);
+    if (flag) { await db.setStatus(Number(w.id), 'pending'); await db.setFlag(Number(w.id), flag); moved++; }
+  }
+  await db.setSetting('filter_version', v);
+  console.log(`Word filter ${v}: ${moved} wish(es) on the tree moved back to Pending.`);
+}
+
+db.init().then(recheckTree).then(() => {
   app.listen(PORT, () => console.log(`Wish Tree on http://localhost:${PORT} (${db.isPg ? 'PostgreSQL' : 'SQLite'})`));
 }).catch((e) => { console.error('Database setup failed:', e); process.exit(1); });

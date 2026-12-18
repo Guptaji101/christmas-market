@@ -13,23 +13,32 @@ const path = require('node:path');
 
 const LEET = { '@': 'a', '4': 'a', '0': 'o', '1': 'i', '!': 'i', '|': 'i', '3': 'e', '$': 's', '5': 's', '7': 't', '+': 't' };
 const SEP = "[\\s.\\-_*~'\"`·,+/\\\\|]+";
-const SUBSTRING_SCRIPT = /[\p{Script=Hangul}\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}\p{Script=Cyrillic}\p{Extended_Pictographic}]/u;
+const SUBSTRING_SCRIPT = /[\p{Script=Hangul}\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}\p{Script=Lao}\p{Script=Khmer}\p{Script=Myanmar}\p{Script=Cyrillic}\p{Extended_Pictographic}]/u;
+// Invisible characters people paste between letters to sneak words past a filter ("f\u200Buck").
+const INVISIBLE = /[\u00AD\u034F\u061C\u115F\u1160\u17B4\u17B5\u180E\u200B-\u200F\u202A-\u202E\u2060-\u206F\u3164\uFE00-\uFE0F\uFEFF\uFFA0]/g;
+// Cyrillic/Greek letters that look like Latin ones ("fuсk" with a Russian с). Only used for the Latin word check.
+const LOOKALIKE = { 'а': 'a', 'в': 'b', 'е': 'e', 'ё': 'e', 'к': 'k', 'м': 'm', 'н': 'h', 'о': 'o', 'р': 'p', 'с': 'c', 'т': 't', 'у': 'y', 'х': 'x', 'і': 'i', 'ј': 'j', 'ѕ': 's', 'α': 'a', 'ο': 'o', 'ρ': 'p', 'ν': 'v', 'ι': 'i', 'κ': 'k', 'τ': 't' };
+const lookalike = (s) => s.replace(/[авеёкмнорстухіјѕαορνικτ]/g, (c) => LOOKALIKE[c]);
 
-const norm = (s) => String(s).normalize('NFKC').toLowerCase();
+const norm = (s) => String(s).normalize('NFKC').replace(INVISIBLE, '').toLowerCase();
 const leet = (s) => s.replace(/[@4013!|$57+]/g, (c) => LEET[c] || c);
-const collapse = (s) => s.replace(/(\p{L})\1+/gu, '$1');               // "fuuuck" -> "fuck"
 const lettersOnly = (s) => s.replace(/[^\p{L}\p{M}\p{Extended_Pictographic}]/gu, '');
 const noSep = (s) => s.replace(/[^\p{L}\p{M}\p{N}\p{Extended_Pictographic}]/gu, '');
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const B1 = '(?<![\\p{L}\\p{M}\\p{N}])', B2 = '(?![\\p{L}\\p{M}\\p{N}])';
 
 let entries = [];
+let version = '';
+let allowed = [];
 function load() {
   const file = path.join(__dirname, 'badwords.txt');
-  entries = fs.readFileSync(file, 'utf8')
-    .split(/\r?\n/)
-    .map((l) => l.trim())
-    .filter((l) => l && !l.startsWith('#'))
+  const raw = fs.readFileSync(file, 'utf8');
+  version = require('node:crypto').createHash('sha256').update(raw).digest('hex').slice(0, 12);
+  const lines = raw.split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith('#'));
+  // Lines starting with "!" are innocent words that contain a listed word (시바견 = Shiba dog).
+  allowed = lines.filter((l) => l.startsWith('!')).map((l) => lettersOnly(norm(l.slice(1)))).filter(Boolean);
+  entries = lines
+    .filter((l) => !l.startsWith('!'))
     .map((raw) => {
       const w = norm(raw);
       if (SUBSTRING_SCRIPT.test(w)) {
@@ -40,7 +49,8 @@ function load() {
       const L = leet(w), parts = L.split(/\s+/);
       const res = [
         new RegExp(B1 + parts.map(esc).join('\\s+') + B2, 'iu'),                     // whole word / phrase
-        new RegExp(B1 + parts.map((p) => esc(collapse(p))).join('\\s+') + B2, 'iu'), // stretched letters
+        // stretched letters ("fuuuck"); each letter may repeat, but none may go missing, so "coon" never matches "con"
+        new RegExp(B1 + parts.map((p) => Array.from(p).map((c) => esc(c) + '+').join('')).join('\\s+') + B2, 'iu'),
       ];
       const letters = Array.from(L.replace(/\s+/g, ''));
       if (letters.length >= 3) {
@@ -56,8 +66,10 @@ load();
 function badWord(text) {
   const n = norm(text);
   const variants = [n, leet(n)];
-  variants.push(collapse(variants[1]));
-  const plain = lettersOnly(n), plainLeet = lettersOnly(leet(n)), kept = noSep(n);
+  const look = leet(lookalike(n));
+  if (look !== variants[1]) variants.push(look);
+  let plain = lettersOnly(n), plainLeet = lettersOnly(leet(n)), kept = noSep(n);
+  for (const a of allowed) { plain = plain.split(a).join(' '); plainLeet = plainLeet.split(a).join(' '); kept = kept.split(a).join(' '); }
   for (const e of entries) {
     if (e.sub) {
       if (e.keep) { if (kept.includes(e.keep)) return 'word'; continue; }
@@ -96,4 +108,7 @@ function flagFor(name, text) {
   return badWord(all) || (hasLink(all) ? 'link' : null) || (looksLikeSpam(all) ? 'spam' : null);
 }
 
-module.exports = { flagFor, badWord, hasLink, looksLikeSpam, load };
+/** Short fingerprint of badwords.txt, so the server knows when the list has changed. */
+const listVersion = () => version;
+
+module.exports = { flagFor, badWord, hasLink, looksLikeSpam, load, listVersion };

@@ -4,6 +4,7 @@
 # Spaced-out, leet or stretched spellings ("f u c k", "sh1t", "fuuuck") still match.
 # Korean, Chinese, Japanese, Thai, Cyrillic words and emoji match anywhere, even with spaces/digits inside.
 # Avoid very short or everyday words that are also innocent (e.g. Korean 보지/자지 also mean "don't look/sleep").
+# Start a line with ! for an innocent word that contains a listed word (!시바견 keeps "Shiba dog" off the list).
 
 # ---- English ----
 fuck
@@ -381,3 +382,545 @@ siktir
 
 # ---- Emoji ----
 🖕
+
+# =====================================================================================
+# Added 19 Dec 2026: more slang, insults, sexual words, hate words and filter-dodging
+# spellings in the languages most spoken in Korea. A match only sends the wish to
+# "Pending" for you to check, so a few innocent wishes caught by mistake are fine.
+# =====================================================================================
+
+# ---- Korean: swearing and its dodges ----
+씨부랄
+시부랄
+씨부럴
+시부럴
+씨벌
+시벌
+씨이발
+시이발
+씨이바
+시이바
+씹새끼
+씹새
+씹년
+씹놈
+씹창
+씹할
+씹팔
+십8
+씨8
+시8
+c발
+c8
+ㅆ1ㅂ
+ㅅ1ㅂ
+개씨발
+개시발
+좆밥
+좆까
+좆나
+좆도
+좇같
+좃같
+ㅈ같
+ㅈ밥
+존나게
+조낸
+개새기
+개새캬
+개색기
+개색히
+개섀끼
+개쉐이
+개쌔끼
+새꺄
+새키
+새퀴
+호로새끼
+호로자식
+후레자식
+개자식
+개소리
+개지랄
+지랄발광
+지1랄
+병1신
+븅딱
+병딱
+빙신
+닥치
+닥쳐라
+꺼지라
+엿이나
+뒤져
+뒤질래
+디져
+뒤졌
+죽을래
+죽어라
+썅년
+쌍년
+쌍놈
+화냥년
+니엄마
+니미럴
+니기미
+느개비
+느금
+엄창
+애미뒤
+애미없
+애비없
+빠가야로
+ㅁㅊ
+ㄲㅈ
+ㄷㅊ
+ㅗㅗ
+# Korean typed with the keyboard still in English mode (시발 → tlqkf, 병신 → qudtls ...)
+tlqkf
+tlqk
+qudtls
+rotoRl
+wlfkf
+whssk
+# ---- Korean: insults and hate words ----
+미친것
+미친개
+정신병자
+또라이
+돌아이
+머저리
+멍청이
+빡대가리
+돌대가리
+대가리
+꼴통
+쓰레기
+ㅆㄹㄱ
+극혐
+한남충
+김치녀
+된장녀
+맘충
+급식충
+틀딱
+짱깨
+짱개
+쪽바리
+쪽발이
+왜놈
+섬숭이
+깜둥이
+깜씨
+똥남아
+외노자
+개슬람
+일베
+# ---- Korean: sexual words ----
+섹시
+쎅스
+쎅
+자위
+딸딸이
+딸치
+몸캠
+성기
+성교
+꼴리
+꼴려
+꼴림
+발정
+질싸
+빨통
+젖탱이
+젖꼭지
+보빨
+니보지
+보짓
+니자지
+자지털
+보지털
+# ---- Korean: drugs, gambling ads, self-harm, violence ----
+대마초
+필로폰
+토토사이트
+바카라
+카지노
+자해
+칼빵
+살인
+테러
+
+# ---- English: more ----
+fuckface
+fuckhead
+fuckboy
+motherfucking
+mofo
+mf
+mfer
+gtfo
+shitface
+shithole
+dumbshit
+shitass
+goddamn
+jackass
+douche
+douchebag
+wanker
+twat
+prick
+bollocks
+arse
+arsehole
+skank
+thot
+hoe
+hoes
+cum
+cumshot
+blowjob
+handjob
+dildo
+boner
+jizz
+milf
+anal
+hentai
+titties
+boob
+pornhub
+xvideos
+tranny
+dyke
+chingchong
+ching chong
+
+paki
+sieg heil
+heil hitler
+kill myself
+kms
+suicide
+murder
+cocaine
+meth
+
+# ---- Nepali: more ----
+mujii
+mujhi
+muji ko
+machikni
+maachikne
+radi
+randi ko
+gu kha
+chikney
+मुजि
+मूजी
+रांडी
+राँडी
+गु खा
+चिकनी चमेली
+
+# ---- Hindi / Urdu: more ----
+mc
+bc
+bsdk
+bsdke
+chod
+chodu
+chut
+choot
+chutiyapa
+bhosda
+bhosadi
+bhosdiwale
+bhosdiwala
+gaand mara
+jhant
+jhaatu
+jhatu
+lodu
+lode
+loda
+lavde
+lawde
+lawda
+tatte
+kutte
+kuttiya
+kamine
+haramkhor
+randwa
+raand
+chinal
+chhinal
+hijda
+hijra
+bakchod
+bakchodi
+chudai
+maa chod
+behen ke lode
+teri maa ki
+भोसड़ीके
+भोसडीके
+भोसड़ा
+चोद
+चोदू
+चूत
+चुदाई
+झांट
+लौडे
+लवड़ा
+लोडू
+कुतिया
+हरामखोर
+छिनाल
+रंडवा
+बकचोद
+गांड
+
+# ---- Bengali (Bangladesh) ----
+চুদি
+চোদা
+মাগি
+খানকি
+খানকির
+বোকাচোদা
+শুয়োরের বাচ্চা
+magi
+khanki
+bokachoda
+choda
+khankir pola
+
+# ---- Sinhala (Sri Lanka) ----
+හුත්ත
+පකයා
+හුකන
+වේසි
+huththa
+pakaya
+hukanna
+wesi
+
+# ---- Khmer (Cambodia) and Burmese (Myanmar) ----
+ចុយ
+ចុយម្រាយ
+choy mray
+choy mrai
+မအေလိုး
+ငါလိုး
+စောက်ပတ်
+mayelo
+
+# ---- Vietnamese: more ----
+vãi lồn
+vl
+vcc
+vch
+đcmm
+dcmm
+đkm
+cl
+cc
+loz
+đm mày
+dm may
+địt mẹ mày
+khốn nạn
+mất dạy
+súc vật
+đồ ngu
+óc lợn
+ngu
+đần
+điếm
+chịch
+xoạc
+nứng
+dâm
+dit
+
+# ---- Chinese: more ----
+妈的
+尼玛
+卧槽
+我操
+草你
+艹
+靠北
+干你娘
+幹你娘
+机掰
+雞掰
+屁眼
+骚货
+贱货
+废物
+脑残
+智障
+弱智
+去你的
+狗屎
+屎
+屄
+色情
+做爱
+支那
+黑鬼
+日本鬼子
+高丽棒子
+小日本
+
+# ---- Japanese: more ----
+しね
+氏ね
+タヒね
+殺すぞ
+馬鹿野郎
+ばかやろう
+バカヤロー
+くそ
+キモい
+うぜえ
+ウザい
+デブ
+ハゲ
+ゴミ
+クズ
+糞
+ヤリマン
+ビッチ
+セックス
+エロ
+おっぱい
+ちんちん
+チンポ
+池沼
+
+# ---- Russian / Uzbek / Kazakh / Mongolian: more ----
+блядь
+ебл
+нахуй
+сучк
+шалава
+мразь
+тварь
+чмо
+урод
+дебил
+ублюдок
+жопа
+лох
+qotaq
+sikdim
+onangni ske
+ske
+itvachcha
+nahuy
+blya
+debil
+ublyudok
+
+# ---- Thai: more ----
+มึง
+ไอ้เหี้ย
+อีดอก
+ดอกทอง
+ระยำ
+ส้นตีน
+แม่ง
+เชี่ย
+
+# ---- Indonesian / Malay: more ----
+anjir
+babi
+kampret
+taik
+brengsek
+bego
+jancok
+jancuk
+asu
+pepek
+lonte
+pelacur
+ngewe
+coli
+sange
+
+# ---- Filipino / Tagalog: more ----
+tanga
+putragis
+pakshet
+punyeta
+hayop ka
+kupal
+burat
+pekpek
+kantot
+jakol
+
+# ---- Turkish: more ----
+piç
+yarrak
+yarak
+göt
+amına
+sikerim
+ananı
+
+# ---- Spanish / Portuguese / French / German / Arabic: more ----
+gilipollas
+cojones
+culo
+malparido
+hijueputa
+marica
+zorra
+carajo
+mamada
+foda
+foder
+fodase
+merda
+arrombado
+vagabunda
+nique
+niquer
+couille
+couilles
+enfoiré
+batard
+salaud
+ficken
+fick dich
+verpiss dich
+missgeburt
+hurensohn
+spast
+زب
+شرموط
+قحبة
+خول
+طيز
+نيك
+
+# ---- Emoji ----
+🍆
+
+# ---- Allowed: innocent words that contain a listed word (start the line with !) ----
+!시바견
+!시바이누
+!새끼고양이
+!새끼 고양이
+!새끼강아지
+!새끼 강아지
+!아기새끼
+!마약김밥
+!마약떡볶이
+
