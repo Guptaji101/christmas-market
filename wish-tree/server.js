@@ -236,6 +236,31 @@ app.post('/wt/api/admin/wishes/:id/:action', requireAdmin, async (req, res, next
   } catch (e) { next(e); }
 });
 
+/* Translate a wish into English for the admin page (Google Translate's free web endpoint, no key needed).
+   Results are kept in memory, so each wish is only sent once. */
+const translations = new Map();
+app.post('/wt/api/admin/translate', requireAdmin, async (req, res, next) => {
+  try {
+    const text = clean((req.body || {}).text, WISH_MAX + NAME_MAX + 10);
+    if (!text) return res.status(400).json({ error: 'Nothing to translate' });
+    if (translations.has(text)) return res.json(translations.get(text));
+    const url = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=en&dt=t&q=' + encodeURIComponent(text);
+    const r = await fetch(url, { signal: AbortSignal.timeout(8000) });
+    if (!r.ok) return res.status(502).json({ error: 'Translation is not available right now.' });
+    const j = await r.json();
+    const out = { english: (j[0] || []).map((part) => part[0] || '').join('').trim(), from: j[2] || '' };
+    if (!out.english) return res.status(502).json({ error: 'Translation is not available right now.' });
+    if (translations.size > 2000) translations.clear();
+    translations.set(text, out);
+    res.json(out);
+  } catch (e) {
+    if (e && (e.name === 'TimeoutError' || e.name === 'AbortError' || e.name === 'TypeError')) {
+      return res.status(502).json({ error: 'Translation is not available right now.' });
+    }
+    next(e);
+  }
+});
+
 app.delete('/wt/api/admin/wishes/:id', requireAdmin, async (req, res, next) => {
   try {
     const id = Number(req.params.id);
