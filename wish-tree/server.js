@@ -40,7 +40,8 @@ app.use((req, res, next) => {
       "style-src 'self' https://fonts.googleapis.com",
       "font-src https://fonts.gstatic.com",
       "img-src 'self' data:",
-      "connect-src 'self'",
+      // the admin page translates wishes straight from the browser (Google Translate, MyMemory as backup)
+      "connect-src 'self' https://translate.googleapis.com https://api.mymemory.translated.net",
       "base-uri 'none'",
       "form-action 'self'",
       ALLOW_FRAMING ? "frame-ancestors 'self' http://127.0.0.1:*" : "frame-ancestors 'none'",
