@@ -59,3 +59,11 @@ input[type="password"] { width: 100%; padding: 14px; border: 2px solid #CFD8D3; 
 .act-delete.armed, #clear.armed { background: #C8102E; color: #FFF; border-color: #C8102E; animation: pulse 1s ease-in-out infinite; }
 @keyframes pulse { 50% { filter: brightness(1.15); } }
 .empty { padding: 30px; text-align: center; color: var(--muted); }
+
+/* Translate button (beside the time) and the English line under a wish */
+.translate { margin-left: auto; min-height: 34px; padding: 4px 12px; border: 1.5px solid #2F6FD6; border-radius: 999px; background: #EEF4FF; color: #1D4FA8; font: 700 14px 'Inter', sans-serif; cursor: pointer; }
+.translate:disabled { opacity: .6; cursor: default; }
+.english { margin: -4px 0 12px; padding: 10px 14px; border-left: 4px solid #2F6FD6; border-radius: 8px; background: #EEF4FF; color: #1F2A44; font-size: 17px; line-height: 1.4; overflow-wrap: anywhere; }
+.english b { color: #1D4FA8; }
+.english.failed { border-left-color: #B5121B; background: #FFF1F1; color: #7A0E14; }
+.english a { color: inherit; font-weight: 700; }

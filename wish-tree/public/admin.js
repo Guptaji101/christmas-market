@@ -2,6 +2,18 @@
   'use strict';
   var COLORS = { red: '#C8102E', gold: '#F2B544', green: '#2E9E5B', silver: '#B8C1CA', blue: '#2F6FD6' };
   var $ = function (id) { return document.getElementById(id); };
+  var tr = {}; // wish id -> { open, english, from, error, busy }  (kept across the 3-second refreshes)
+  var LANGS = { ko: 'Korean', ne: 'Nepali', hi: 'Hindi', vi: 'Vietnamese', zh: 'Chinese', 'zh-CN': 'Chinese', ja: 'Japanese', ru: 'Russian', uz: 'Uzbek', mn: 'Mongolian', th: 'Thai', id: 'Indonesian', tl: 'Filipino', bn: 'Bengali', si: 'Sinhala', km: 'Khmer', my: 'Burmese', es: 'Spanish', fr: 'French', de: 'German', ar: 'Arabic', tr: 'Turkish' };
+  var NEEDS_TR = /[^\u0000-\u024F\s\p{P}\p{S}\p{N}]/u; // any letter outside basic/accented Latin (Korean, Devanagari, ...)
+  function translate(w) {
+    var t = tr[w.id] || (tr[w.id] = {});
+    if (t.english) { t.open = !t.open; render(); return Promise.resolve(); }
+    t.open = true; t.busy = true; t.error = null; render();
+    return api('/wt/api/admin/translate', { method: 'POST', body: JSON.stringify({ text: (w.name ? w.name + ': ' : '') + w.text }) })
+      .then(function (j) { t.english = j.english; t.from = j.from; })
+      .catch(function (e) { t.error = e.message || 'Translation failed'; })
+      .then(function () { t.busy = false; render(); });
+  }
   var tab = 'pending', data = { wishes: [], autoApprove: false }, maxPendingId = null, timer = null, audio = null;
   // Tap-twice confirmation (no pop-up dialogs: some browsers block them). Kept outside the list,
   // because the list is rebuilt every 3 seconds.
@@ -85,15 +97,38 @@
       var col = document.createElement('span'); col.textContent = '● ' + w.color; col.style.color = COLORS[w.color] || '';
       var time = document.createElement('span'); time.textContent = fmt(w.createdAt);
       meta.append(who, col, time);
+      if (NEEDS_TR.test(w.text + ' ' + (w.name || ''))) {
+        var st = tr[w.id] || {};
+        var tb = document.createElement('button'); tb.type = 'button'; tb.className = 'translate';
+        tb.textContent = st.busy ? 'Translating…' : st.open && st.english ? 'Hide English' : 'Translate 🌐';
+        tb.disabled = Boolean(st.busy);
+        tb.addEventListener('click', function () { translate(w); });
+        meta.append(tb);
+      }
       if (w.flag) { var f = document.createElement('span'); f.className = 'flag'; f.textContent = { link: '⚠ link or contact info', spam: '⚠ looks like spam' }[w.flag] || '⚠ bad word'; meta.append(f); }
       if (w.isTest) { var tst = document.createElement('span'); tst.className = 'flag'; tst.textContent = 'test'; meta.append(tst); }
       var text = document.createElement('p'); text.className = 'text'; text.textContent = w.text;
+      var trBox = null, ts = tr[w.id];
+      if (ts && ts.open && !ts.busy && (ts.english || ts.error)) {
+        trBox = document.createElement('p'); trBox.className = 'english' + (ts.error ? ' failed' : '');
+        if (ts.error) {
+          trBox.textContent = ts.error + ' ';
+          var a = document.createElement('a'); a.textContent = 'Open in Google Translate ↗'; a.target = '_blank'; a.rel = 'noopener';
+          a.href = 'https://translate.google.com/?sl=auto&tl=en&op=translate&text=' + encodeURIComponent(w.text);
+          trBox.append(a);
+        } else {
+          var lab = document.createElement('b'); lab.textContent = 'English' + (LANGS[ts.from] ? ' (from ' + LANGS[ts.from] + ')' : '') + ': ';
+          trBox.append(lab, document.createTextNode(ts.english));
+        }
+      }
       var actions = document.createElement('div'); actions.className = 'actions';
       if (w.status !== 'approved') actions.append(button('act-approve', 'Approve ✅', function () { return act(w.id, 'approve'); }));
       if (w.status !== 'hidden') actions.append(button('act-hide', 'Hide 🙈', function () { return act(w.id, 'hide'); }));
       var armed = isArmed(w.id);
       actions.append(button('act-delete' + (armed ? ' armed' : ''), armed ? 'Tap again to delete' : 'Delete 🗑️', function () { return del(w.id); }));
-      li.append(meta, text, actions);
+      li.append(meta, text);
+      if (trBox) li.append(trBox);
+      li.append(actions);
       list.append(li);
     });
     $('empty').hidden = shown.length > 0;
