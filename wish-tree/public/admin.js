@@ -5,13 +5,57 @@
   var tr = {}; // wish id -> { open, english, from, error, busy }  (kept across the 3-second refreshes)
   var LANGS = { ko: 'Korean', ne: 'Nepali', hi: 'Hindi', vi: 'Vietnamese', zh: 'Chinese', 'zh-CN': 'Chinese', ja: 'Japanese', ru: 'Russian', uz: 'Uzbek', mn: 'Mongolian', th: 'Thai', id: 'Indonesian', tl: 'Filipino', bn: 'Bengali', si: 'Sinhala', km: 'Khmer', my: 'Burmese', es: 'Spanish', fr: 'French', de: 'German', ar: 'Arabic', tr: 'Turkish' };
   var NEEDS_TR = /[^\u0000-\u024F\s\p{P}\p{S}\p{N}]/u; // any letter outside basic/accented Latin (Korean, Devanagari, ...)
+  // Guess the language from the alphabet (only used by the backup translator, which needs it).
+  function guessLang(t) {
+    if (/\p{Script=Hangul}/u.test(t)) return 'ko';
+    if (/[\p{Script=Hiragana}\p{Script=Katakana}]/u.test(t)) return 'ja';
+    if (/\p{Script=Han}/u.test(t)) return 'zh-CN';
+    if (/\p{Script=Devanagari}/u.test(t)) return 'ne';
+    if (/\p{Script=Bengali}/u.test(t)) return 'bn';
+    if (/\p{Script=Thai}/u.test(t)) return 'th';
+    if (/\p{Script=Khmer}/u.test(t)) return 'km';
+    if (/\p{Script=Myanmar}/u.test(t)) return 'my';
+    if (/\p{Script=Sinhala}/u.test(t)) return 'si';
+    if (/\p{Script=Cyrillic}/u.test(t)) return 'ru';
+    if (/\p{Script=Arabic}/u.test(t)) return 'ar';
+    return 'ko';
+  }
+  function withTimeout(ms) { var c = new AbortController(); setTimeout(function () { c.abort(); }, ms); return c.signal; }
+  // 1) Google Translate, called straight from this browser
+  function viaGoogle(text) {
+    return fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=en&dt=t&q=' + encodeURIComponent(text), { signal: withTimeout(7000) })
+      .then(function (r) { if (!r.ok) throw new Error('google ' + r.status); return r.json(); })
+      .then(function (j) {
+        var en = (j[0] || []).map(function (p) { return p[0] || ''; }).join('').trim();
+        if (!en) throw new Error('google empty');
+        return { english: en, from: j[2] || '' };
+      });
+  }
+  // 2) MyMemory, a second free translator
+  function viaMyMemory(text) {
+    var from = guessLang(text);
+    return fetch('https://api.mymemory.translated.net/get?langpair=' + from + '|en&q=' + encodeURIComponent(text), { signal: withTimeout(8000) })
+      .then(function (r) { if (!r.ok) throw new Error('mymemory ' + r.status); return r.json(); })
+      .then(function (j) {
+        var en = j && j.responseData && j.responseData.translatedText;
+        if (!en || Number(j.responseStatus) !== 200) throw new Error('mymemory failed');
+        return { english: String(en).trim(), from: from };
+      });
+  }
+  // 3) our own server, last
+  function viaServer(text) {
+    return api('/wt/api/admin/translate', { method: 'POST', body: JSON.stringify({ text: text }) });
+  }
   function translate(w) {
     var t = tr[w.id] || (tr[w.id] = {});
     if (t.english) { t.open = !t.open; render(); return Promise.resolve(); }
     t.open = true; t.busy = true; t.error = null; render();
-    return api('/wt/api/admin/translate', { method: 'POST', body: JSON.stringify({ text: (w.name ? w.name + ': ' : '') + w.text }) })
+    var text = (w.name ? w.name + ': ' : '') + w.text;
+    return viaGoogle(text)
+      .catch(function () { return viaMyMemory(text); })
+      .catch(function () { return viaServer(text); })
       .then(function (j) { t.english = j.english; t.from = j.from; })
-      .catch(function (e) { t.error = e.message || 'Translation failed'; })
+      .catch(function () { t.error = 'Could not translate right now. Tap Translate to try again.'; t.open = true; })
       .then(function () { t.busy = false; render(); });
   }
   var tab = 'pending', data = { wishes: [], autoApprove: false }, maxPendingId = null, timer = null, audio = null;
@@ -112,10 +156,7 @@
       if (ts && ts.open && !ts.busy && (ts.english || ts.error)) {
         trBox = document.createElement('p'); trBox.className = 'english' + (ts.error ? ' failed' : '');
         if (ts.error) {
-          trBox.textContent = ts.error + ' ';
-          var a = document.createElement('a'); a.textContent = 'Open in Google Translate ↗'; a.target = '_blank'; a.rel = 'noopener';
-          a.href = 'https://translate.google.com/?sl=auto&tl=en&op=translate&text=' + encodeURIComponent(w.text);
-          trBox.append(a);
+          trBox.textContent = ts.error;
         } else {
           var lab = document.createElement('b'); lab.textContent = 'English' + (LANGS[ts.from] ? ' (from ' + LANGS[ts.from] + ')' : '') + ': ';
           trBox.append(lab, document.createTextNode(ts.english));
