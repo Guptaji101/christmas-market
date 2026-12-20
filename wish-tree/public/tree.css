@@ -15,10 +15,11 @@ body.show-cursor { cursor: default; }
 }
 #scene { position: absolute; inset: 0; width: 1920px; height: 1080px; display: block; }
 
+/* "Wish Tree" in gold, centred above the star on the tree (tree centre x = 865, star at y = 162) */
 .title {
-  position: absolute; top: 26px; left: 0; right: 0; margin: 0; text-align: center;
-  font: 700 56px/1.15 'Lora', 'Noto Serif', serif; color: var(--cream);
-  text-shadow: 0 3px 18px rgba(0, 0, 0, .45);
+  position: absolute; top: 24px; left: 865px; transform: translateX(-50%); margin: 0; white-space: nowrap;
+  font: 700 64px/1.1 'Lora', 'Noto Serif', serif; color: var(--gold); letter-spacing: .5px;
+  text-shadow: 0 3px 18px rgba(0, 0, 0, .5);
 }
 .title .gold { color: var(--gold); }
 .title .dash { color: rgba(255, 248, 236, .6); }
@@ -74,3 +75,13 @@ body.show-cursor { cursor: default; }
   opacity: 0; transition: opacity .3s;
 }
 .fs:hover, .fs:focus-visible, body.show-cursor .fs { opacity: .8; }
+
+/* Designer credit with a small Instagram QR, bottom left */
+.credit {
+  position: absolute; left: 50px; bottom: 34px; width: 410px; box-sizing: border-box; display: flex; align-items: center; gap: 16px;
+  padding: 12px 18px 12px 12px; border-radius: 20px; background: rgba(40, 4, 8, .55); border: 2px solid rgba(242, 193, 78, .55);
+}
+.credit img { flex: none; display: block; width: 92px; height: 92px; padding: 5px; border-radius: 10px; background: #FFFFFF; }
+.credit p { margin: 0; font: 500 20px/1.25 'Noto Sans', sans-serif; color: rgba(255, 248, 236, .9); }
+.credit b { display: block; font: 700 30px/1.2 'Lora', serif; color: var(--gold); }
+.credit span { display: block; font-size: 18px; color: rgba(255, 248, 236, .75); }
