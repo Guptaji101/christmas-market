@@ -100,7 +100,7 @@ window.SITE = {
   // While a name is empty, that person is not shown anywhere. `instagram` can stay empty.
   photographers: {
     aman: { name: 'Aman Gupta', instagram: 'https://www.instagram.com/aman_gupta621/', device: 'iphone' },
-    friend: { name: 'Khasan Aminboev', instagram: 'https://www.instagram.com/aminboevvv/', device: 'camera' },
+    friend: { name: 'Khasan Aminboev', instagram: 'https://www.instagram.com/khasan_jpg/', device: 'camera' },
   },
 
   // GALLERY: one line per photo. Photos with year 2026 go under the "2026" button, older ones under "2022 – 2025".
