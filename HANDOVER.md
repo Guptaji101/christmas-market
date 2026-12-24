@@ -15,10 +15,10 @@ Nothing from 2026 was deleted. The countdown, date and place, Mystery Santa, act
 
 ## Before you start: get access
 
-Ask Aman (Instagram @aman_gupta621) to do this **before he leaves**:
+Ask Aman (Instagram @aman_gupta621) to do this **before leaving**:
 
 1. **GitHub:** open the files page → **Settings** → **Collaborators** → **Add people**, and add your GitHub account. Accept the invitation that arrives by email.
-2. **Render (only for Part 2):** Render's free plan can't add a second person. Either Aman does the Render steps himself, or he moves the workspace to a paid plan and invites you.
+2. **Render (only for Part 2):** Render's free plan can't add a second person. Either Aman does the Render steps, or the workspace moves to a paid plan and you get an invitation.
 
 Never write a password in the website files. Everyone can read them.
 
