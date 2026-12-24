@@ -233,9 +233,83 @@
     renderGallery();
   }
 
+  /* Zoom with a mouse or touchpad: scroll to zoom, click to zoom in or out, drag to move.
+     Phones keep their own pinch zoom, so touches are left alone. */
+  var ZOOM_MAX = 5;
+  var zoom = { s: 1, x: 0, y: 0, left: 0, top: 0, w: 0, h: 0 };
+  function drawZoom() {
+    var img = $('[data-lb-img]');
+    if (!img) return;
+    var on = zoom.s > 1;
+    img.style.transform = on ? 'translate(' + zoom.x + 'px,' + zoom.y + 'px) scale(' + zoom.s + ')' : '';
+    img.closest('[data-lightbox]').classList.toggle('is-zoomed', on);
+  }
+  function resetZoom() { zoom.s = 1; zoom.x = 0; zoom.y = 0; drawZoom(); }
+  // Keeps a photo that is bigger than the screen covering it, and a smaller one fully visible.
+  function clampZoom(pos, start, size, screen) {
+    var a = -start, b = screen - start - size;
+    return Math.min(Math.max(a, b), Math.max(Math.min(a, b), pos));
+  }
+  function moveZoom(x, y) {
+    zoom.x = clampZoom(x, zoom.left, zoom.w * zoom.s, document.documentElement.clientWidth);
+    zoom.y = clampZoom(y, zoom.top, zoom.h * zoom.s, window.innerHeight);
+    drawZoom();
+  }
+  function zoomTo(scale, px, py) {
+    scale = Math.min(ZOOM_MAX, Math.max(1, scale));
+    if (scale < 1.02) { resetZoom(); return; }
+    if (zoom.s === 1) {
+      var r = $('[data-lb-img]').getBoundingClientRect();
+      if (!r.width) return;
+      zoom.left = r.left; zoom.top = r.top; zoom.w = r.width; zoom.h = r.height;
+    }
+    // the spot under the mouse stays where it is
+    px = Math.min(zoom.left + zoom.x + zoom.w * zoom.s, Math.max(zoom.left + zoom.x, px));
+    py = Math.min(zoom.top + zoom.y + zoom.h * zoom.s, Math.max(zoom.top + zoom.y, py));
+    var k = scale / zoom.s;
+    var x = px - zoom.left - (px - zoom.left - zoom.x) * k;
+    var y = py - zoom.top - (py - zoom.top - zoom.y) * k;
+    zoom.s = scale;
+    moveZoom(x, y);
+  }
+  function initZoom(box) {
+    var img = $('[data-lb-img]', box);
+    var drag = null;
+    box.addEventListener('wheel', function (e) {
+      if (!lightboxOpen) return;
+      e.preventDefault();
+      var d = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 400 : 1);
+      // a touchpad pinch arrives as small steps with ctrlKey set
+      zoomTo(zoom.s * Math.exp(-Math.max(-150, Math.min(150, d)) * (e.ctrlKey ? .01 : .002)), e.clientX, e.clientY);
+    }, { passive: false });
+    img.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    img.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      drag = { px: e.clientX, py: e.clientY, x: zoom.x, y: zoom.y, moved: false };
+      try { img.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+    });
+    img.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      var dx = e.clientX - drag.px, dy = e.clientY - drag.py;
+      if (Math.abs(dx) + Math.abs(dy) > 5) drag.moved = true;
+      if (drag.moved && zoom.s > 1) { box.classList.add('is-dragging'); moveZoom(drag.x + dx, drag.y + dy); }
+    });
+    function end(e) {
+      if (!drag) return;
+      var click = !drag.moved && e.type === 'pointerup';
+      drag = null;
+      box.classList.remove('is-dragging');
+      if (click) { if (zoom.s > 1) resetZoom(); else zoomTo(2.5, e.clientX, e.clientY); }
+    }
+    img.addEventListener('pointerup', end);
+    img.addEventListener('pointercancel', end);
+    window.addEventListener('resize', resetZoom);
+  }
+
   function showLightboxPhoto() {
     var p = galleryShown[lightboxIndex];
     if (!p) return;
+    resetZoom();
     var img = $('[data-lb-img]');
     img.src = fullSrc(p);
     img.alt = localName(p.alt) || localName(p.caption);
@@ -332,6 +406,8 @@
     document.addEventListener('keydown', function (e) {
       if (!lightboxOpen) return;
       if (e.key === 'Escape') { e.preventDefault(); closeLightbox(); }
+      else if (e.key === '+' || e.key === '=') zoomTo(zoom.s * 1.4, window.innerWidth / 2, window.innerHeight / 2);
+      else if (e.key === '-') zoomTo(zoom.s / 1.4, window.innerWidth / 2, window.innerHeight / 2);
       else if (e.key === 'ArrowLeft') { e.preventDefault(); stepLightbox(-1); }
       else if (e.key === 'ArrowRight') { e.preventDefault(); stepLightbox(1); }
       else if (e.key === 'Tab') {
@@ -343,6 +419,7 @@
         else if (stops.indexOf(document.activeElement) === -1) { e.preventDefault(); first.focus(); }
       }
     });
+    initZoom(box);
     // swipe left/right on phones
     var startX = null, startY = null;
     box.addEventListener('touchstart', function (e) {

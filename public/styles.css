@@ -538,6 +538,16 @@ html[lang="ne"] .menu-heading { line-height: 1.5; }
 }
 .lb-caption { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; width: 100%; color: var(--cream); font-size: 16px; line-height: 1.45; }
 .lb-count { flex-shrink: 0; color: var(--gold); font-weight: 700; font-variant-numeric: tabular-nums; }
+.lb-hint { display: none; margin: 0; color: var(--cream); opacity: .8; font-size: 14px; line-height: 1.4; }
+@media (hover: hover) and (pointer: fine) {
+  .lb-hint { display: block; }
+  .lb-img { cursor: zoom-in; transform-origin: 0 0; user-select: none; }
+  .is-zoomed .lb-img { cursor: grab; border-radius: 0; }
+  .is-dragging .lb-img { cursor: grabbing; }
+  .is-zoomed .lb-caption, .is-zoomed .lb-by, .is-zoomed .lb-hint, .is-zoomed .lb-download { opacity: 0; pointer-events: none; }
+}
+.lightbox { overflow: hidden; }
+.lb-img { transform-origin: 0 0; }
 .lb-by { width: 100%; margin: 0; color: var(--cream); font-size: 15px; line-height: 1.45; }
 .lb-by[hidden], .photographers[hidden] { display: none; }
 .lb-by a { display: inline-block; padding: 5px 0; color: var(--gold-soft); font-weight: 700; }
