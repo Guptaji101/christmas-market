@@ -179,6 +179,9 @@
     var empty = $('[data-gallery-empty]');
     if (empty) empty.hidden = galleryShown.length > 0;
     $all('[data-filter]').forEach(function (b) {
+      var name = b.getAttribute('data-filter');
+      // Only the Santa button disappears when a year has no such photos.
+      if (name === 'santa') b.hidden = !albumItems(galleryAlbum).some(function (p) { return p.category === 'santa'; });
       b.setAttribute('aria-pressed', b.getAttribute('data-filter') === galleryFilter ? 'true' : 'false');
     });
   }
@@ -203,11 +206,49 @@
     img.alt = localName(p.alt) || localName(p.caption);
     $('[data-lb-caption]').textContent = localName(p.caption);
     $('[data-lb-count]').textContent = (lightboxIndex + 1) + ' / ' + galleryShown.length;
+    var dl = $('[data-lb-download]');
+    if (dl) { dl.href = fullSrc(p); dl.setAttribute('download', 'UC-Christmas-Market-' + p.file + '.webp'); }
     // warm up the neighbours so swiping feels instant
     [lightboxIndex - 1, lightboxIndex + 1].forEach(function (i) {
       var n = galleryShown[(i + galleryShown.length) % galleryShown.length];
       if (n) { var pre = new Image(); pre.src = fullSrc(n); }
     });
+  }
+
+  // Saves the open photo as a JPG, which every phone and app can open. If anything fails,
+  // the link itself still downloads the original web file.
+  function downloadPhoto(link) {
+    var img = $('[data-lb-img]');
+    var href = link.href;
+    var webpName = link.getAttribute('download');
+    var name = webpName.replace(/\.webp$/, '.jpg');
+    function plain() {
+      var a = document.createElement('a');
+      a.href = href; a.download = webpName;
+      document.body.appendChild(a); a.click(); a.remove();
+    }
+    function done() { link.removeAttribute('aria-busy'); }
+    link.setAttribute('aria-busy', 'true');
+    var ready = img.complete && img.naturalWidth ? Promise.resolve() : img.decode();
+    ready.then(function () {
+      var c = document.createElement('canvas');
+      c.width = img.naturalWidth; c.height = img.naturalHeight;
+      c.getContext('2d').drawImage(img, 0, 0);
+      return new Promise(function (ok, no) { c.toBlob(function (b) { if (b) ok(b); else no(new Error('no image')); }, 'image/jpeg', 0.92); });
+    }).then(function (blob) {
+      // iPhone and iPad: the share sheet has "Save Image", which puts it in Photos.
+      var ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      var file = ios && window.File ? new File([blob], name, { type: 'image/jpeg' }) : null;
+      if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+        return navigator.share({ files: [file] }).catch(function (err) { if (err.name !== 'AbortError') plain(); });
+      }
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = name;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 30000);
+      toast(t('toast.photoSaved'));
+    }).catch(plain).then(done);
   }
 
   function openLightbox(index, opener) {
@@ -247,7 +288,7 @@
       else if (e.key === 'ArrowRight') { e.preventDefault(); stepLightbox(1); }
       else if (e.key === 'Tab') {
         // keep focus inside the viewer
-        var stops = $all('.lb-btn', box);
+        var stops = $all('.lb-download, .lb-btn', box);
         var first = stops[0], last = stops[stops.length - 1];
         if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
         else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
@@ -620,6 +661,8 @@
       var filter = e.target.closest('[data-filter]');
       if (filter) { setFilter(filter.getAttribute('data-filter')); return; }
       if (e.target.closest('[data-lb-close]')) { closeLightbox(); return; }
+      var dl = e.target.closest('[data-lb-download]');
+      if (dl) { e.preventDefault(); downloadPhoto(dl); return; }
       if (e.target.closest('[data-lb-prev]')) { stepLightbox(-1); return; }
       if (e.target.closest('[data-lb-next]')) { stepLightbox(1); return; }
       var target = e.target.closest('[data-action]');
