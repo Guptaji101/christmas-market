@@ -533,11 +533,27 @@ html[lang="ne"] .menu-heading { line-height: 1.5; }
 .lb-figure { position: relative; margin: 0; max-width: min(1100px, 100%); display: flex; flex-direction: column; align-items: center; gap: 12px; }
 .lb-img {
   display: block; width: auto; height: auto; max-width: 100%;
-  max-height: calc(100vh - 264px); max-height: calc(100dvh - 264px);
+  max-height: calc(100vh - 306px); max-height: calc(100dvh - 306px);
   border-radius: 14px; background: #10231B;
 }
 .lb-caption { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; width: 100%; color: var(--cream); font-size: 16px; line-height: 1.45; }
 .lb-count { flex-shrink: 0; color: var(--gold); font-weight: 700; font-variant-numeric: tabular-nums; }
+.lb-by { width: 100%; margin: 0; color: var(--cream); font-size: 15px; line-height: 1.45; }
+.lb-by[hidden], .photographers[hidden] { display: none; }
+.lb-by a { display: inline-block; padding: 5px 0; color: var(--gold-soft); font-weight: 700; }
+/* Photographers above the gallery */
+.photographers { margin-top: 24px; }
+.photographers-label { margin: 0 0 10px; color: var(--gold); font-size: 15px; font-weight: 700; }
+.photographers ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px; }
+.photographers li { flex: 0 1 auto; min-width: 0; }
+.photographer {
+  display: grid; gap: 2px; height: 100%; padding: 12px 18px; border-radius: 16px; background: var(--cream); color: var(--ink);
+  font-size: 14px; line-height: 1.4; text-decoration: none;
+}
+.photographer strong { font-size: 18px; line-height: 1.25; overflow-wrap: anywhere; }
+.photographer em { font-style: normal; font-weight: 700; color: var(--red-dark); overflow-wrap: anywhere; }
+a.photographer:hover em { text-decoration: underline; }
+@media (max-width: 480px) { .photographers li { flex: 1 1 100%; } }
 .lb-download {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 0 24px;
   border-radius: 999px; background: var(--gold); color: var(--ink); font-size: 16px; font-weight: 800; line-height: 1.2;

@@ -149,6 +149,37 @@
     });
   }
 
+  // Who took a photo (SITE.photographers); nobody while the name is still empty.
+  function photographer(key) {
+    var who = (SITE.photographers || {})[key];
+    return who && who.name ? who : null;
+  }
+  function instaHandle(url) { return '@' + url.replace(/[?#].*$/, '').replace(/\/+$/, '').split('/').pop(); }
+  function renderPhotographers() {
+    var box = $('[data-photographers]');
+    if (!box) return;
+    var list = $('[data-photographers-list]', box);
+    var items = albumItems(galleryAlbum);
+    list.textContent = '';
+    Object.keys(SITE.photographers || {}).forEach(function (key) {
+      var who = photographer(key);
+      if (!who || !items.some(function (p) { return p.by === key; })) return;
+      var li = document.createElement('li');
+      var card = document.createElement(who.instagram ? 'a' : 'div');
+      card.className = 'photographer';
+      if (who.instagram) { card.href = who.instagram; card.target = '_blank'; card.rel = 'noopener'; }
+      [['strong', who.name], ['span', t('gallery.device.' + who.device)], ['em', who.instagram ? instaHandle(who.instagram) : '']].forEach(function (part) {
+        if (!part[1]) return;
+        var el = document.createElement(part[0]);
+        el.textContent = part[1];
+        card.appendChild(el);
+      });
+      li.appendChild(card);
+      list.appendChild(li);
+    });
+    box.hidden = !list.children.length;
+  }
+
   function renderGallery() {
     var grid = $('[data-gallery]');
     if (!grid) return;
@@ -157,6 +188,7 @@
       if (el) { el.setAttribute('data-i18n', galleryKey(name)); el.textContent = t(galleryKey(name)); }
     });
     document.title = t(galleryKey('metaTitle'));
+    renderPhotographers();
     $all('[data-album]').forEach(function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-album') === galleryAlbum ? 'true' : 'false');
     });
@@ -209,6 +241,19 @@
     img.alt = localName(p.alt) || localName(p.caption);
     $('[data-lb-caption]').textContent = localName(p.caption);
     $('[data-lb-count]').textContent = (lightboxIndex + 1) + ' / ' + galleryShown.length;
+    var by = $('[data-lb-by]');
+    if (by) {
+      var who = photographer(p.by);
+      by.hidden = !who;
+      by.textContent = '';
+      if (who) {
+        by.appendChild(document.createTextNode('📷 ' + t('gallery.photoBy') + ' '));
+        var name = document.createElement(who.instagram ? 'a' : 'strong');
+        name.textContent = who.name;
+        if (who.instagram) { name.href = who.instagram; name.target = '_blank'; name.rel = 'noopener'; }
+        by.appendChild(name);
+      }
+    }
     var dl = $('[data-lb-download]');
     if (dl) { dl.href = fullSrc(p); dl.setAttribute('download', 'UC-Christmas-Market-' + p.file + '.webp'); }
     // warm up the neighbours so swiping feels instant
@@ -291,7 +336,7 @@
       else if (e.key === 'ArrowRight') { e.preventDefault(); stepLightbox(1); }
       else if (e.key === 'Tab') {
         // keep focus inside the viewer
-        var stops = $all('.lb-download, .lb-btn', box);
+        var stops = $all('.lb-by a, .lb-download, .lb-btn', box);
         var first = stops[0], last = stops[stops.length - 1];
         if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
         else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
