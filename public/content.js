@@ -220,6 +220,7 @@ window.I18N = {
       team: "The team behind the 2026 market",
       strip: "Moments from 2026",
       wish: "You made a wish, and it lit up the big screen in the auditorium. Thank you to everyone who shared one!",
+      tree: "See the live Wish Tree",
       past: "Cookies, crafts and Christmas cheer from our markets between 2022 and 2025.",
     },
     info: {
@@ -374,6 +375,7 @@ window.I18N = {
       team: "2026 마켓을 만든 팀",
       strip: "2026년의 순간들",
       wish: "여러분의 소원이 강당의 큰 화면을 환하게 밝혔어요. 소원을 나눠 주신 모든 분께 감사드려요!",
+      tree: "소원 나무 실시간으로 보기",
       past: "2022년부터 2025년까지, 쿠키와 공예, 크리스마스의 즐거움이 가득했던 마켓이에요.",
     },
     info: {
@@ -528,6 +530,7 @@ window.I18N = {
       team: "Đội ngũ thực hiện phiên chợ 2026",
       strip: "Khoảnh khắc năm 2026",
       wish: "Những điều ước của bạn đã thắp sáng màn hình lớn trong hội trường. Cảm ơn tất cả những ai đã gửi điều ước!",
+      tree: "Xem Cây điều ước trực tiếp",
       past: "Bánh quy, đồ thủ công và niềm vui Giáng Sinh từ các phiên chợ 2022 – 2025.",
     },
     info: {
@@ -682,6 +685,7 @@ window.I18N = {
       team: "२०२६ को बजार बनाउने टोली",
       strip: "२०२६ का पलहरू",
       wish: "तपाईंहरूका इच्छाले सभाहलको ठूलो स्क्रिन उज्यालो बनाए। इच्छा साझा गर्ने सबैलाई धन्यवाद!",
+      tree: "इच्छा रूख लाइभ हेर्नुहोस्",
       past: "२०२२ देखि २०२५ सम्मका हाम्रा बजारका कुकी, हस्तकला र क्रिसमसको रमाइलो।",
     },
     info: {

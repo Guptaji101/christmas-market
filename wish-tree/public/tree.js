@@ -25,7 +25,13 @@
 
   /* ---------- fit the 1920x1080 stage to the screen ---------- */
   function fit() {
-    var s = Math.min(window.innerWidth / W, window.innerHeight / H);
+    var w = document.documentElement.clientWidth, h = document.documentElement.clientHeight;
+    var phone = w < h;   // upright phone or tablet: tree on top, wish card below it (see body.phone in tree.css)
+    var s = phone ? Math.min(w / 730, h / 1560) : Math.min(w / W, h / H);
+    document.body.classList.toggle('phone', phone);
+    stage.style.width = phone ? w / s + 'px' : '';
+    stage.style.height = phone ? h / s + 'px' : '';
+    stage.style.setProperty('--scene-left', (phone ? w / s / 2 - CX : 0) + 'px');
     stage.style.transform = 'scale(' + s + ') translate(-50%, -50%)';
   }
   window.addEventListener('resize', fit);
@@ -379,6 +385,8 @@
     if (radius !== spriteR) makeSprites(radius);
   }
 
+  // The counter box changes size when a phone is turned, so fit the text again.
+  window.addEventListener('resize', function () { if (wishes.size) updateCount(); });
   function updateCount() {
     var n = wishes.size;
     countEl.textContent = '🎄 ' + n + (n === 1 ? ' wish' : ' wishes') + ' on our tree';
@@ -563,7 +571,7 @@
       ctx.drawImage(s, x + sway - size / 2, y - size / 2, size, size);
     }
     // gold dotted line from the highlighted ornament to its card
-    if (highlight && card.classList.contains('show')) {
+    if (highlight && card.classList.contains('show') && !document.body.classList.contains('phone')) {
       ctx.save();
       ctx.setLineDash([6, 10]);
       ctx.strokeStyle = 'rgba(242,193,78,.85)'; ctx.lineWidth = 3;

@@ -85,3 +85,23 @@ body.show-cursor { cursor: default; }
 .credit p { margin: 0; font: 500 20px/1.25 'Noto Sans', sans-serif; color: rgba(255, 248, 236, .9); }
 .credit b { display: block; font: 700 30px/1.2 'Lora', serif; color: var(--gold); }
 .credit span { display: block; font-size: 18px; color: rgba(255, 248, 236, .75); }
+
+/* ---------- Upright phones: whole tree on top, wish card and counter below ---------- */
+.phone #scene { inset: 0 auto auto var(--scene-left, 0); }
+.phone .title { left: 50%; }
+.phone .stage::after {
+  content: ''; position: absolute; left: 0; right: 0; top: 1078px; bottom: 0;
+  background: linear-gradient(#8E0E15, #3A0508); border-top: 4px solid var(--gold);
+}
+.phone .card, .phone .empty, .phone .qr-panel, .phone .credit { z-index: 1; }
+.phone .card { left: 50%; top: 1040px !important; width: 670px; margin-left: -335px; padding: 26px 32px; }
+.phone .card::before, .phone .card::after { display: none; }
+.phone .card-text { font-size: 42px; }
+.phone .card-text.long { font-size: 34px; }
+.phone .empty { left: 50%; top: 1140px; width: 670px; margin-left: -335px; }
+.phone .qr-panel { left: 50%; top: auto; bottom: 92px; width: 670px; margin-left: -335px; padding: 0; background: none; border: 0; box-shadow: none; }
+.phone .qr-box, .phone .scan, .phone .url, .phone .fs, .phone .credit img { display: none; }
+.phone .count { margin: 0; background: none; padding: 6px; }
+.phone .credit { left: 50%; bottom: 22px; width: 670px; margin-left: -335px; padding: 0; background: none; border: 0; justify-content: center; }
+.phone .credit p { font-size: 21px; white-space: nowrap; }
+.phone .credit b, .phone .credit span { display: inline; margin-left: 8px; font-size: 21px; }
