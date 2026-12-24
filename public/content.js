@@ -135,15 +135,15 @@ window.SITE = {
     {"file": "cake-stand", "category": "food", "year": 2024, "featured": false, "alt": {"en": "A cake stand of fudge and rocky road", "ko": "퍼지와 로키로드가 담긴 케이크 스탠드", "vi": "Kệ bánh với fudge và rocky road", "ne": "फज र रकी रोडले भरिएको केक स्ट्यान्ड"}, "caption": {"en": "A cake stand of fudge and rocky road", "ko": "퍼지와 로키로드가 담긴 케이크 스탠드", "vi": "Kệ bánh với fudge và rocky road", "ne": "फज र रकी रोडले भरिएको केक स्ट्यान्ड"}},
     {"file": "lights-in-the-dark", "category": "decor", "year": 2025, "featured": false, "alt": {"en": "Christmas lights in the dark", "ko": "어둠 속 크리스마스 불빛", "vi": "Đèn Giáng Sinh trong đêm", "ne": "अँध्यारोमा क्रिसमस बत्ती"}, "caption": {"en": "Christmas lights in the dark", "ko": "어둠 속 크리스마스 불빛", "vi": "Đèn Giáng Sinh trong đêm", "ne": "अँध्यारोमा क्रिसमस बत्ती"}},
     {"file": "packed-snowflake-cookie", "category": "market", "year": 2025, "featured": false, "alt": {"en": "A snowflake cookie, wrapped and ready", "ko": "포장된 눈꽃 쿠키", "vi": "Bánh bông tuyết đã gói", "ne": "प्याक गरिएको हिउँको फूल कुकी"}, "caption": {"en": "A snowflake cookie, wrapped and ready", "ko": "포장된 눈꽃 쿠키", "vi": "Bánh bông tuyết đã gói", "ne": "प्याक गरिएको हिउँको फूल कुकी"}},
-    {"file": "santa-meet-2026", "category": "santa", "year": 2026, "featured": false, "alt": {"en": "Look who I met: Santa!", "ko": "누구를 만났을까요? 산타!", "vi": "Xem ai đây: Ông già Noel!", "ne": "हेर्नुस् को भेटियो: सान्ता!"}, "caption": {"en": "Look who I met: Santa!", "ko": "누구를 만났을까요? 산타!", "vi": "Xem ai đây: Ông già Noel!", "ne": "हेर्नुस् को भेटियो: सान्ता!"}},
+    {"file": "santa-meet-2026", "category": "santa", "year": 2026, "featured": true, "alt": {"en": "Look who I met: Santa!", "ko": "누구를 만났을까요? 산타!", "vi": "Xem ai đây: Ông già Noel!", "ne": "हेर्नुस् को भेटियो: सान्ता!"}, "caption": {"en": "Look who I met: Santa!", "ko": "누구를 만났을까요? 산타!", "vi": "Xem ai đây: Ông già Noel!", "ne": "हेर्नुस् को भेटियो: सान्ता!"}},
     {"file": "santa-selfie-2026", "category": "santa", "year": 2026, "featured": false, "alt": {"en": "A selfie with Santa", "ko": "산타와 셀카", "vi": "Selfie cùng Ông già Noel", "ne": "सान्तासँग सेल्फी"}, "caption": {"en": "A selfie with Santa", "ko": "산타와 셀카", "vi": "Selfie cùng Ông già Noel", "ne": "सान्तासँग सेल्फी"}},
     {"file": "team-on-stage-2026", "category": "market", "year": 2026, "featured": false, "alt": {"en": "The team behind the 2026 market", "ko": "2026 마켓을 만든 우리 팀", "vi": "Đội ngũ làm nên phiên chợ 2026", "ne": "२०२६ को बजार बनाउने हाम्रो टोली"}, "caption": {"en": "The team behind the 2026 market", "ko": "2026 마켓을 만든 우리 팀", "vi": "Đội ngũ làm nên phiên chợ 2026", "ne": "२०२६ को बजार बनाउने हाम्रो टोली"}},
     {"file": "santa-with-team-2026", "category": "santa", "year": 2026, "featured": false, "alt": {"en": "The whole team with Santa", "ko": "산타와 함께한 우리 팀", "vi": "Cả đội cùng Ông già Noel", "ne": "सान्तासँग पूरै टोली"}, "caption": {"en": "The whole team with Santa", "ko": "산타와 함께한 우리 팀", "vi": "Cả đội cùng Ông già Noel", "ne": "सान्तासँग पूरै टोली"}},
-    {"file": "busy-hall-2026", "category": "market", "year": 2026, "featured": false, "alt": {"en": "The auditorium on market day", "ko": "마켓 날의 강당 풍경", "vi": "Hội trường trong ngày hội chợ", "ne": "बजारको दिनको सभाहल"}, "caption": {"en": "The auditorium on market day", "ko": "마켓 날의 강당 풍경", "vi": "Hội trường trong ngày hội chợ", "ne": "बजारको दिनको सभाहल"}},
-    {"file": "wish-tree-screen-2026", "category": "decor", "year": 2026, "featured": false, "alt": {"en": "Our digital Wish Tree on the big screen", "ko": "대형 화면에 뜬 디지털 소원 트리", "vi": "Cây điều ước điện tử trên màn hình lớn", "ne": "ठूलो स्क्रिनमा हाम्रो डिजिटल इच्छा रूख"}, "caption": {"en": "Our digital Wish Tree on the big screen", "ko": "대형 화면에 뜬 디지털 소원 트리", "vi": "Cây điều ước điện tử trên màn hình lớn", "ne": "ठूलो स्क्रिनमा हाम्रो डिजिटल इच्छा रूख"}},
-    {"file": "santa-four-friends-2026", "category": "santa", "year": 2026, "featured": false, "alt": {"en": "Four friends and Santa", "ko": "네 친구와 산타", "vi": "Bốn người bạn và Ông già Noel", "ne": "चार साथी र सान्ता"}, "caption": {"en": "Four friends and Santa", "ko": "네 친구와 산타", "vi": "Bốn người bạn và Ông già Noel", "ne": "चार साथी र सान्ता"}},
+    {"file": "busy-hall-2026", "category": "market", "year": 2026, "featured": true, "alt": {"en": "The auditorium on market day", "ko": "마켓 날의 강당 풍경", "vi": "Hội trường trong ngày hội chợ", "ne": "बजारको दिनको सभाहल"}, "caption": {"en": "The auditorium on market day", "ko": "마켓 날의 강당 풍경", "vi": "Hội trường trong ngày hội chợ", "ne": "बजारको दिनको सभाहल"}},
+    {"file": "wish-tree-screen-2026", "category": "decor", "year": 2026, "featured": true, "alt": {"en": "Our digital Wish Tree on the big screen", "ko": "대형 화면에 뜬 디지털 소원 트리", "vi": "Cây điều ước điện tử trên màn hình lớn", "ne": "ठूलो स्क्रिनमा हाम्रो डिजिटल इच्छा रूख"}, "caption": {"en": "Our digital Wish Tree on the big screen", "ko": "대형 화면에 뜬 디지털 소원 트리", "vi": "Cây điều ước điện tử trên màn hình lớn", "ne": "ठूलो स्क्रिनमा हाम्रो डिजिटल इच्छा रूख"}},
+    {"file": "santa-four-friends-2026", "category": "santa", "year": 2026, "featured": true, "alt": {"en": "Four friends and Santa", "ko": "네 친구와 산타", "vi": "Bốn người bạn và Ông già Noel", "ne": "चार साथी र सान्ता"}, "caption": {"en": "Four friends and Santa", "ko": "네 친구와 산타", "vi": "Bốn người bạn và Ông già Noel", "ne": "चार साथी र सान्ता"}},
     {"file": "santa-cuddle-2026", "category": "santa", "year": 2026, "featured": false, "alt": {"en": "Santa and Mrs. Claus", "ko": "산타와 산타 부인", "vi": "Ông già Noel và Bà Noel", "ne": "सान्ता र उहाँकी श्रीमती"}, "caption": {"en": "Santa and Mrs. Claus", "ko": "산타와 산타 부인", "vi": "Ông già Noel và Bà Noel", "ne": "सान्ता र उहाँकी श्रीमती"}},
-    {"file": "crochet-table-2026", "category": "crafts", "year": 2026, "featured": false, "alt": {"en": "Crochet snowmen, sunflowers and little Santas", "ko": "손뜨개 눈사람, 해바라기, 꼬마 산타", "vi": "Người tuyết, hoa hướng dương và ông già Noel bằng len", "ne": "बुनेका हिउँमान्छे, सूर्यमुखी र साना सान्ता"}, "caption": {"en": "Crochet snowmen, sunflowers and little Santas", "ko": "손뜨개 눈사람, 해바라기, 꼬마 산타", "vi": "Người tuyết, hoa hướng dương và ông già Noel bằng len", "ne": "बुनेका हिउँमान्छे, सूर्यमुखी र साना सान्ता"}},
+    {"file": "crochet-table-2026", "category": "crafts", "year": 2026, "featured": true, "alt": {"en": "Crochet snowmen, sunflowers and little Santas", "ko": "손뜨개 눈사람, 해바라기, 꼬마 산타", "vi": "Người tuyết, hoa hướng dương và ông già Noel bằng len", "ne": "बुनेका हिउँमान्छे, सूर्यमुखी र साना सान्ता"}, "caption": {"en": "Crochet snowmen, sunflowers and little Santas", "ko": "손뜨개 눈사람, 해바라기, 꼬마 산타", "vi": "Người tuyết, hoa hướng dương và ông già Noel bằng len", "ne": "बुनेका हिउँमान्छे, सूर्यमुखी र साना सान्ता"}},
     {"file": "photo-printing-smile-2026", "category": "market", "year": 2026, "featured": false, "alt": {"en": "A big smile at the photo printing table", "ko": "사진 인화 테이블의 활짝 웃음", "vi": "Nụ cười rạng rỡ ở bàn in ảnh", "ne": "फोटो प्रिन्ट गर्ने टेबलमा ठूलो मुस्कान"}, "caption": {"en": "A big smile at the photo printing table", "ko": "사진 인화 테이블의 활짝 웃음", "vi": "Nụ cười rạng rỡ ở bàn in ảnh", "ne": "फोटो प्रिन्ट गर्ने टेबलमा ठूलो मुस्कान"}},
     {"file": "santa-shared-heart-2026", "category": "santa", "year": 2026, "featured": false, "alt": {"en": "Making a heart together with Santa", "ko": "산타와 함께 만든 하트", "vi": "Cùng Ông già Noel tạo hình trái tim", "ne": "सान्तासँग मिलेर मुटु बनाउँदै"}, "caption": {"en": "Making a heart together with Santa", "ko": "산타와 함께 만든 하트", "vi": "Cùng Ông già Noel tạo hình trái tim", "ne": "सान्तासँग मिलेर मुटु बनाउँदै"}},
     {"file": "crochet-shoppers-2026", "category": "crafts", "year": 2026, "featured": false, "alt": {"en": "Everyone gathers around the crochet table", "ko": "손뜨개 테이블에 모인 사람들", "vi": "Mọi người quây quanh bàn đồ len", "ne": "बुनेका सामानको टेबल वरिपरि सबै"}, "caption": {"en": "Everyone gathers around the crochet table", "ko": "손뜨개 테이블에 모인 사람들", "vi": "Mọi người quây quanh bàn đồ len", "ne": "बुनेका सामानको टेबल वरिपरि सबै"}},
@@ -164,7 +164,7 @@ window.SITE = {
     {"file": "festive-friends-2026", "category": "market", "year": 2026, "featured": false, "alt": {"en": "Peace signs and reindeer headbands", "ko": "브이 포즈와 루돌프 머리띠", "vi": "Giơ tay chữ V và băng đô tuần lộc", "ne": "पिस साइन र रेनडियर हेडब्यान्ड"}, "caption": {"en": "Peace signs and reindeer headbands", "ko": "브이 포즈와 루돌프 머리띠", "vi": "Giơ tay chữ V và băng đô tuần lộc", "ne": "पिस साइन र रेनडियर हेडब्यान्ड"}},
     {"file": "goodie-bags-2026", "category": "food", "year": 2026, "featured": false, "alt": {"en": "Goodie bags, packed and ready", "ko": "선물 간식 봉투 준비 완료", "vi": "Những túi quà bánh đã sẵn sàng", "ne": "उपहारका झोला तयार छन्"}, "caption": {"en": "Goodie bags, packed and ready", "ko": "선물 간식 봉투 준비 완료", "vi": "Những túi quà bánh đã sẵn sàng", "ne": "उपहारका झोला तयार छन्"}},
     {"file": "merry-christmas-door-2026", "category": "decor", "year": 2026, "featured": false, "alt": {"en": "Merry Christmas! Come on in", "ko": "메리 크리스마스! 어서 들어오세요", "vi": "Giáng Sinh vui vẻ! Mời vào", "ne": "मेरी क्रिसमस! भित्र आउनुहोस्"}, "caption": {"en": "Merry Christmas! Come on in", "ko": "메리 크리스마스! 어서 들어오세요", "vi": "Giáng Sinh vui vẻ! Mời vào", "ne": "मेरी क्रिसमस! भित्र आउनुहोस्"}},
-    {"file": "sweets-stand-2026", "category": "food", "year": 2026, "featured": false, "alt": {"en": "All smiles at the sweets table", "ko": "간식 테이블의 환한 미소", "vi": "Tươi cười bên bàn bánh kẹo", "ne": "मिठाइको टेबलमा मुस्कान"}, "caption": {"en": "All smiles at the sweets table", "ko": "간식 테이블의 환한 미소", "vi": "Tươi cười bên bàn bánh kẹo", "ne": "मिठाइको टेबलमा मुस्कान"}},
+    {"file": "sweets-stand-2026", "category": "food", "year": 2026, "featured": true, "alt": {"en": "All smiles at the sweets table", "ko": "간식 테이블의 환한 미소", "vi": "Tươi cười bên bàn bánh kẹo", "ne": "मिठाइको टेबलमा मुस्कान"}, "caption": {"en": "All smiles at the sweets table", "ko": "간식 테이블의 환한 미소", "vi": "Tươi cười bên bàn bánh kẹo", "ne": "मिठाइको टेबलमा मुस्कान"}},
     {"file": "sunflower-clips-2026", "category": "crafts", "year": 2026, "featured": false, "alt": {"en": "Two friends with crochet sunflowers", "ko": "손뜨개 해바라기와 두 친구", "vi": "Hai người bạn và hoa hướng dương len", "ne": "बुनेका सूर्यमुखीसँग दुई साथी"}, "caption": {"en": "Two friends with crochet sunflowers", "ko": "손뜨개 해바라기와 두 친구", "vi": "Hai người bạn và hoa hướng dương len", "ne": "बुनेका सूर्यमुखीसँग दुई साथी"}},
     {"file": "bead-bracelets-2026", "category": "crafts", "year": 2026, "featured": false, "alt": {"en": "Making bead bracelets by hand", "ko": "직접 만드는 비즈 팔찌", "vi": "Tự tay xâu vòng hạt", "ne": "हातैले पोतेका बाला बनाउँदै"}, "caption": {"en": "Making bead bracelets by hand", "ko": "직접 만드는 비즈 팔찌", "vi": "Tự tay xâu vòng hạt", "ne": "हातैले पोतेका बाला बनाउँदै"}},
     {"file": "treats-for-visitors-2026", "category": "food", "year": 2026, "featured": false, "alt": {"en": "Handing sweet treats to visitors", "ko": "손님들께 달콤한 간식을 건네요", "vi": "Trao bánh kẹo cho khách ghé thăm", "ne": "पाहुनालाई मिठाइ दिँदै"}, "caption": {"en": "Handing sweet treats to visitors", "ko": "손님들께 달콤한 간식을 건네요", "vi": "Trao bánh kẹo cho khách ghé thăm", "ne": "पाहुनालाई मिठाइ दिँदै"}},
@@ -200,8 +200,8 @@ window.SITE = {
 window.I18N = {
   en: {
     meta: {
-      title: 'UC Christmas Market · Dec 8 · Ulsan College',
-      description: 'Cookies, crafts, cocoa and a Mystery Santa. Tuesday, December 8, 11:00–15:00, 2nd-floor Auditorium, Ulsan College.',
+      title: "UC Christmas Market 2026 · Thank you!",
+      description: "The 2026 UC Christmas Market at Ulsan College is complete. Thank you for coming! See and download the photos.",
     },
     skip: 'Skip to content',
     brand: 'UC Christmas Market',
@@ -211,6 +211,16 @@ window.I18N = {
       title1: 'Christmas',
       title2: 'Market',
       tagline: 'Cookies, crafts, cocoa — and a Mystery Santa.',
+    },
+    // Home page after the market (shown while <html> in index.html has class "market-over").
+    over: {
+      tagline: "Thank you for coming! See you next Christmas.",
+      photos: "See the 2026 photos",
+      santa: "Find your photo with Santa",
+      team: "The team behind the 2026 market",
+      strip: "Moments from 2026",
+      wish: "You made a wish, and it lit up the big screen in the auditorium. Thank you to everyone who shared one!",
+      past: "Cookies, crafts and Christmas cheer from our markets between 2022 and 2025.",
     },
     info: {
       dateLabel: 'Date',
@@ -301,7 +311,7 @@ window.I18N = {
       instaQr: 'QR code for Instagram @aman_gupta621',
     },
     wishtree: { kicker: 'New this year', title: 'Digital Wish Tree', text: 'Make a wish on Dec 8 and watch it appear on the big screen in the auditorium!', button: 'Make a wish' },
-    nav: { gallery: 'Gallery', home: 'Home', galleryLong: 'See photos from past markets' },
+    nav: { gallery: 'Gallery', home: 'Home', galleryLong: "See and download the 2026 photos" },
     past: {
       title: 'A peek at past markets',
       text: "Cookies, crafts and Christmas cheer from our past markets. See what's waiting for you!",
@@ -310,7 +320,7 @@ window.I18N = {
     gallery: {
       metaTitle: 'Past Christmas Markets · UC Christmas Market',
       metaDescription: 'Photos from the UC Christmas Markets at Ulsan College, from 2022 to 2026: homemade treats, crafts and decorations.',
-      back: "← This year's market",
+      back: "← Home page",
       kicker: 'Photos from 2022 – 2025',
       title: 'Past Christmas Markets',
       intro: 'New here? This is what our Christmas Market looks like: homemade treats, crafts, decorations and lots of smiles. Tap a photo to see it bigger or download it.',
@@ -344,8 +354,8 @@ window.I18N = {
 
   ko: {
     meta: {
-      title: 'UC 크리스마스 마켓 · 12월 8일 · 울산과학대학교',
-      description: '쿠키, 공예, 핫초코 그리고 미스터리 산타. 12월 8일 (화) 11:00–15:00, 울산과학대학교 2층 강당.',
+      title: "UC 크리스마스 마켓 2026 · 감사합니다!",
+      description: "울산과학대학교 2026 UC 크리스마스 마켓이 잘 마무리되었습니다. 함께해 주셔서 감사합니다! 사진을 보고 다운로드해 보세요.",
     },
     skip: '본문으로 건너뛰기',
     brand: 'UC 크리스마스 마켓',
@@ -355,6 +365,16 @@ window.I18N = {
       title1: '크리스마스',
       title2: '마켓',
       tagline: '쿠키, 공예, 핫초코 — 그리고 미스터리 산타!',
+    },
+    // Home page after the market (shown while <html> in index.html has class "market-over").
+    over: {
+      tagline: "함께해 주셔서 감사합니다! 다음 크리스마스에 만나요.",
+      photos: "2026 사진 보기",
+      santa: "산타와 찍은 내 사진 찾기",
+      team: "2026 마켓을 만든 팀",
+      strip: "2026년의 순간들",
+      wish: "여러분의 소원이 강당의 큰 화면을 환하게 밝혔어요. 소원을 나눠 주신 모든 분께 감사드려요!",
+      past: "2022년부터 2025년까지, 쿠키와 공예, 크리스마스의 즐거움이 가득했던 마켓이에요.",
     },
     info: {
       dateLabel: '날짜',
@@ -445,7 +465,7 @@ window.I18N = {
       instaQr: '인스타그램 @aman_gupta621 QR 코드',
     },
     wishtree: { kicker: '올해 처음!', title: '디지털 소원 나무', text: '12월 8일에 소원을 빌고, 강당의 큰 화면에 나타나는 모습을 지켜보세요!', button: '소원 빌기' },
-    nav: { gallery: '갤러리', home: '홈', galleryLong: '지난 마켓 사진 보러 가기' },
+    nav: { gallery: '갤러리', home: '홈', galleryLong: "2026 사진 보기 · 다운로드" },
     past: {
       title: '지난 마켓 미리 보기',
       text: '지난 마켓의 쿠키, 공예, 크리스마스 분위기를 구경해 보세요. 올해는 어떤 즐거움이 기다릴까요?',
@@ -454,7 +474,7 @@ window.I18N = {
     gallery: {
       metaTitle: '지난 크리스마스 마켓 · UC 크리스마스 마켓',
       metaDescription: '울산과학대학교 UC 크리스마스 마켓 사진 (2022–2026년): 직접 만든 간식, 공예, 장식.',
-      back: '← 올해 마켓으로',
+      back: "← 홈페이지",
       kicker: '2022 – 2025년 사진',
       title: '지난 크리스마스 마켓',
       intro: '처음이신가요? 직접 만든 간식, 공예, 장식, 그리고 많은 웃음 — 우리 크리스마스 마켓은 이런 모습이에요. 사진을 누르면 크게 보고 다운로드할 수 있어요.',
@@ -488,8 +508,8 @@ window.I18N = {
 
   vi: {
     meta: {
-      title: 'Chợ Giáng Sinh UC · 08/12 · Ulsan College',
-      description: 'Bánh quy, thủ công, ca cao nóng và Ông già Noel bí ẩn. Thứ Ba, 08/12, 11:00–15:00, Hội trường tầng 2, Ulsan College.',
+      title: "UC Christmas Market 2026 · Cảm ơn bạn!",
+      description: "Chợ Giáng Sinh UC 2026 tại Ulsan College đã khép lại. Cảm ơn bạn đã đến! Hãy xem và tải ảnh về.",
     },
     skip: 'Bỏ qua đến nội dung',
     brand: 'Chợ Giáng Sinh UC',
@@ -499,6 +519,16 @@ window.I18N = {
       title1: 'Chợ',
       title2: 'Giáng Sinh',
       tagline: 'Bánh quy, thủ công, ca cao nóng — và Ông già Noel bí ẩn!',
+    },
+    // Home page after the market (shown while <html> in index.html has class "market-over").
+    over: {
+      tagline: "Cảm ơn bạn đã đến! Hẹn gặp lại Giáng Sinh năm sau.",
+      photos: "Xem ảnh năm 2026",
+      santa: "Tìm ảnh của bạn với Ông già Noel",
+      team: "Đội ngũ thực hiện phiên chợ 2026",
+      strip: "Khoảnh khắc năm 2026",
+      wish: "Những điều ước của bạn đã thắp sáng màn hình lớn trong hội trường. Cảm ơn tất cả những ai đã gửi điều ước!",
+      past: "Bánh quy, đồ thủ công và niềm vui Giáng Sinh từ các phiên chợ 2022 – 2025.",
     },
     info: {
       dateLabel: 'Ngày',
@@ -589,7 +619,7 @@ window.I18N = {
       instaQr: 'Mã QR Instagram @aman_gupta621',
     },
     wishtree: { kicker: 'Mới năm nay', title: 'Cây điều ước kỹ thuật số', text: 'Hãy ước một điều vào ngày 08/12 và xem điều ước xuất hiện trên màn hình lớn ở hội trường!', button: 'Ước một điều' },
-    nav: { gallery: 'Thư viện ảnh', home: 'Trang chủ', galleryLong: 'Xem ảnh các phiên chợ trước' },
+    nav: { gallery: 'Thư viện ảnh', home: 'Trang chủ', galleryLong: "Xem và tải ảnh năm 2026" },
     past: {
       title: 'Nhìn lại các phiên chợ trước',
       text: 'Bánh quy, đồ thủ công và không khí Giáng Sinh từ các phiên chợ trước. Xem điều gì đang chờ bạn!',
@@ -598,7 +628,7 @@ window.I18N = {
     gallery: {
       metaTitle: 'Các phiên Chợ Giáng Sinh trước · Chợ Giáng Sinh UC',
       metaDescription: 'Ảnh Chợ Giáng Sinh UC tại Ulsan College từ 2022 đến 2026: đồ ăn tự làm, đồ thủ công và trang trí.',
-      back: '← Chợ năm nay',
+      back: "← Trang chủ",
       kicker: 'Ảnh từ 2022 – 2025',
       title: 'Các phiên Chợ Giáng Sinh trước',
       intro: 'Lần đầu đến? Chợ Giáng Sinh của chúng mình trông như thế này: đồ ăn tự làm, đồ thủ công, trang trí và thật nhiều nụ cười. Chạm vào ảnh để xem lớn hơn hoặc tải về.',
@@ -632,8 +662,8 @@ window.I18N = {
 
   ne: {
     meta: {
-      title: 'UC क्रिसमस बजार · डिसेम्बर ८ · उल्सान कलेज',
-      description: 'कुकी, हस्तकला, हट चकलेट र रहस्यमय सान्ता। मंगलबार, डिसेम्बर ८, ११:००–१५:००, दोस्रो तल्लाको सभाहल, उल्सान कलेज।',
+      title: "UC क्रिसमस बजार २०२६ · धन्यवाद!",
+      description: "उल्सान कलेजको UC क्रिसमस बजार २०२६ सम्पन्न भयो। आउनुभएकोमा धन्यवाद! फोटोहरू हेर्नुहोस् र डाउनलोड गर्नुहोस्।",
     },
     skip: 'सामग्रीमा जानुहोस्',
     brand: 'UC क्रिसमस बजार',
@@ -643,6 +673,16 @@ window.I18N = {
       title1: 'क्रिसमस',
       title2: 'बजार',
       tagline: 'कुकी, हस्तकला, हट चकलेट — र रहस्यमय सान्ता!',
+    },
+    // Home page after the market (shown while <html> in index.html has class "market-over").
+    over: {
+      tagline: "आउनुभएकोमा धन्यवाद! अर्को क्रिसमसमा भेटौँला।",
+      photos: "२०२६ का फोटो हेर्नुहोस्",
+      santa: "सान्तासँगको आफ्नो फोटो खोज्नुहोस्",
+      team: "२०२६ को बजार बनाउने टोली",
+      strip: "२०२६ का पलहरू",
+      wish: "तपाईंहरूका इच्छाले सभाहलको ठूलो स्क्रिन उज्यालो बनाए। इच्छा साझा गर्ने सबैलाई धन्यवाद!",
+      past: "२०२२ देखि २०२५ सम्मका हाम्रा बजारका कुकी, हस्तकला र क्रिसमसको रमाइलो।",
     },
     info: {
       dateLabel: 'मिति',
@@ -733,7 +773,7 @@ window.I18N = {
       instaQr: 'इन्स्टाग्राम @aman_gupta621 को QR कोड',
     },
     wishtree: { kicker: 'यस वर्ष नयाँ', title: 'डिजिटल इच्छा रूख', text: 'डिसेम्बर ८ मा इच्छा गर्नुहोस् र सभाहलको ठूलो स्क्रिनमा देखिएको हेर्नुहोस्!', button: 'इच्छा गर्नुहोस्' },
-    nav: { gallery: 'ग्यालेरी', home: 'गृहपृष्ठ', galleryLong: 'पुराना बजारका फोटो हेर्नुहोस्' },
+    nav: { gallery: 'ग्यालेरी', home: 'गृहपृष्ठ', galleryLong: "२०२६ का फोटो हेर्नुहोस् र डाउनलोड गर्नुहोस्" },
     past: {
       title: 'पुराना बजारको झलक',
       text: 'पुराना बजारका कुकी, हस्तकला र क्रिसमसको रौनक हेर्नुहोस्। तपाईंलाई के पर्खिरहेको छ, हेर्नुहोस्!',
@@ -742,7 +782,7 @@ window.I18N = {
     gallery: {
       metaTitle: 'पुराना क्रिसमस बजार · UC क्रिसमस बजार',
       metaDescription: 'उल्सान कलेजको UC क्रिसमस बजारका फोटोहरू (२०२२–२०२६): घरमै बनाइएका मिठाइ, हस्तकला र सजावट।',
-      back: '← यस वर्षको बजार',
+      back: "← गृहपृष्ठ",
       kicker: '२०२२ – २०२५ का फोटोहरू',
       title: 'पुराना क्रिसमस बजार',
       intro: 'पहिलो पटक? हाम्रो क्रिसमस बजार यस्तो देखिन्छ: घरमै बनाइएका मिठाइ, हस्तकला, सजावट र धेरै मुस्कानहरू। ठूलो हेर्न वा डाउनलोड गर्न फोटोमा थिच्नुहोस्।',

@@ -1,14 +1,15 @@
 <!doctype html>
-<html lang="en">
+<!-- class "market-over" shows the thank-you page. Next year: change the dates and texts, then remove the class to bring back the countdown, activities, stamp rally and price menu. -->
+<html lang="en" class="market-over">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>UC Christmas Market · Dec 8 · Ulsan College</title>
-<meta name="description" content="Cookies, crafts, cocoa and a Mystery Santa. Tuesday, December 8, 11:00–15:00, 2nd-floor Auditorium, Ulsan College.">
+<title>UC Christmas Market 2026 · Thank you!</title>
+<meta name="description" content="The 2026 UC Christmas Market at Ulsan College is complete. Thank you for coming! See and download the photos.">
 <meta name="theme-color" content="#0F3D2E">
 <meta property="og:type" content="website">
-<meta property="og:title" content="UC Christmas Market · Dec 8">
-<meta property="og:description" content="Cookies, crafts, cocoa and a Mystery Santa. Tuesday, December 8, 11:00–15:00, Ulsan College.">
+<meta property="og:title" content="UC Christmas Market 2026 · Thank you!">
+<meta property="og:description" content="The 2026 UC Christmas Market at Ulsan College is complete. Thank you for coming! See and download the photos.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,7 +39,7 @@
   </nav>
 </header>
 
-<div class="gallery-jump-wrap" data-needs-gallery hidden>
+<div class="gallery-jump-wrap when-before" data-needs-gallery hidden>
   <a class="gallery-jump" href="gallery.html">
     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>
     <span data-i18n="nav.galleryLong">See photos from past markets</span>
@@ -62,9 +63,10 @@
         <span data-i18n="hero.title1">Christmas</span>
         <span class="gold" data-i18n="hero.title2">Market</span>
       </h1>
-      <p class="tagline" data-i18n="hero.tagline">Cookies, crafts, cocoa — and a Mystery Santa.</p>
+      <p class="tagline when-over" data-i18n="over.tagline">Thank you for coming! See you next Christmas.</p>
+      <p class="tagline when-before" data-i18n="hero.tagline">Cookies, crafts, cocoa — and a Mystery Santa.</p>
 
-      <ul class="facts">
+      <ul class="facts when-before">
         <li class="fact">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
           <div><span class="fact-label" data-i18n="info.dateLabel">Date</span><strong data-i18n="info.date">Tuesday, December 8</strong></div>
@@ -79,7 +81,7 @@
         </li>
       </ul>
 
-      <div class="countdown" data-countdown data-state="before">
+      <div class="countdown when-before" data-countdown data-state="before">
         <p class="countdown-title" data-i18n="countdown.title">The market opens in</p>
         <div class="cd-grid">
           <div class="cd-box"><span class="cd-num" data-cd="days">--</span><span class="cd-unit" data-i18n="countdown.days">Days</span></div>
@@ -91,11 +93,19 @@
       </div>
 
       <div class="actions">
-        <button type="button" class="btn btn-primary" data-action="calendar">
+        <a class="btn btn-primary when-over" href="gallery.html#2026">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>
+          <span data-i18n="over.photos">See the 2026 photos</span>
+        </a>
+        <a class="btn btn-secondary when-over" href="gallery.html#santa">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <span data-i18n="over.santa">Find your photo with Santa</span>
+        </a>
+        <button type="button" class="btn btn-primary when-before" data-action="calendar">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>
           <span data-i18n="cta.calendar">Add to calendar</span>
         </button>
-        <a class="btn btn-secondary" data-map href="https://map.kakao.com/link/search/%EC%9A%B8%EC%82%B0%20%EB%82%A8%EA%B5%AC%20%EB%8C%80%ED%95%99%EB%A1%9C%2057" target="_blank" rel="noopener">
+        <a class="btn btn-secondary when-before" data-map href="https://map.kakao.com/link/search/%EC%9A%B8%EC%82%B0%20%EB%82%A8%EA%B5%AC%20%EB%8C%80%ED%95%99%EB%A1%9C%2057" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>
           <span data-i18n="cta.map">Get directions</span>
         </a>
@@ -107,7 +117,28 @@
     </div>
   </section>
 
-  <section class="section santa" id="santa">
+  <section class="section thanks when-over" id="thanks">
+    <div class="container">
+      <div class="thanks-grid">
+        <figure class="thanks-photo reveal">
+          <img src="gallery/team-on-stage-2026.webp" alt="The team behind the 2026 market" data-i18n-alt="over.team" decoding="async">
+          <figcaption data-i18n="over.team">The team behind the 2026 market</figcaption>
+        </figure>
+        <div class="reveal">
+          <h2 class="section-title" data-i18n="gallery.ctaTitle">Thank you for making it a success!</h2>
+          <p class="lead" data-i18n="gallery.ctaText">Our 2026 Christmas Market is complete. Thank you to everyone who visited, baked, crafted, decorated and helped. Merry Christmas, and see you next time!</p>
+        </div>
+      </div>
+      <h3 class="sub-title" data-i18n="over.strip">Moments from 2026</h3>
+      <ul class="past-strip" data-strip="now"></ul>
+      <a class="btn btn-red" href="gallery.html#2026">
+        <span data-i18n="over.photos">See the 2026 photos</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <section class="section santa when-before" id="santa">
     <div class="container santa-grid">
       <div class="santa-float">
         <svg class="santa-figure" viewBox="0 0 120 120" role="img" aria-label="Mystery Santa: a Santa hat and beard with a question mark instead of a face" data-i18n-aria="santa.figure">
@@ -133,7 +164,7 @@
     </div>
   </section>
 
-  <section class="section activities" id="activities">
+  <section class="section activities when-before" id="activities">
     <div class="container">
       <h2 class="section-title reveal" data-i18n="act.title">At the market</h2>
       <div class="act-grid">
@@ -182,17 +213,18 @@
     <div class="container">
       <div class="past-head reveal">
         <h2 class="section-title" data-i18n="past.title">A peek at past markets</h2>
-        <p class="lead" data-i18n="past.text">Cookies, crafts and Christmas cheer from our past markets. See what's waiting for you!</p>
+        <p class="lead when-over" data-i18n="over.past">Cookies, crafts and Christmas cheer from our markets between 2022 and 2025.</p>
+        <p class="lead when-before" data-i18n="past.text">Cookies, crafts and Christmas cheer from our past markets. See what's waiting for you!</p>
       </div>
-      <ul class="past-strip reveal" data-past-strip></ul>
-      <a class="btn btn-primary" href="gallery.html">
+      <ul class="past-strip reveal" data-strip="past"></ul>
+      <a class="btn btn-primary" href="gallery.html#past">
         <span data-i18n="past.button">See past markets</span>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
     </div>
   </section>
 
-  <section class="section stamp-rally" id="stamp-rally">
+  <section class="section stamp-rally when-before" id="stamp-rally">
     <div class="container">
       <div class="stamp-head reveal">
         <h2 class="section-title" data-i18n="stamp.title">Stamp Rally&nbsp;🎄</h2>
@@ -273,8 +305,9 @@
       <div>
         <p class="kicker" data-i18n="wishtree.kicker">New this year</p>
         <h2 class="section-title" data-i18n="wishtree.title">Digital Wish Tree</h2>
-        <p class="lead" data-i18n="wishtree.text">Make a wish on Dec 8 and watch it appear on the big screen in the auditorium!</p>
-        <a class="btn btn-primary" href="/wish">
+        <p class="lead when-over" data-i18n="over.wish">You made a wish, and it lit up the big screen in the auditorium. Thank you to everyone who shared one!</p>
+        <p class="lead when-before" data-i18n="wishtree.text">Make a wish on Dec 8 and watch it appear on the big screen in the auditorium!</p>
+        <a class="btn btn-primary when-before" href="/wish">
           <span data-i18n="wishtree.button">Make a wish</span>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
@@ -282,7 +315,7 @@
     </div>
   </section>
 
-  <section class="section menu-prize" id="menu">
+  <section class="section menu-prize when-before" id="menu">
     <div class="container panels">
       <div class="panel panel-menu reveal">
         <h2 class="panel-title" data-i18n="menu.title">Price menu</h2>

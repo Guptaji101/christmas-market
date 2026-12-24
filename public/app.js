@@ -113,6 +113,8 @@
   }
   // The 2026 texts live in gallery.now, the 2022 – 2025 ones directly in gallery.
   function galleryKey(name) { return galleryAlbum === 'now' ? 'gallery.now.' + name : 'gallery.' + name; }
+  // gallery.html#santa opens this year's photos with Santa.
+  function initialFilter() { return location.hash === '#santa' ? 'santa' : 'all'; }
   function initialAlbum() {
     if (location.hash === '#2026') return 'now';
     if (location.hash === '#past') return 'past';
@@ -121,10 +123,11 @@
   function thumbSrc(p) { return 'gallery/thumbs/' + p.file + '.webp'; }
   function fullSrc(p) { return 'gallery/' + p.file + '.webp'; }
 
-  function renderPastStrip() {
-    var strip = $('[data-past-strip]');
-    if (!strip) return;
-    var items = albumItems('past');
+  // Photo rows on the home page: <ul data-strip="now"> or "past". Photos marked `featured` come first.
+  function renderPastStrip() { $all('[data-strip]').forEach(renderStrip); }
+  function renderStrip(strip) {
+    var album = strip.getAttribute('data-strip');
+    var items = albumItems(album);
     var picks = items.filter(function (p) { return p.featured; });
     if (picks.length < 6) picks = picks.concat(items.filter(function (p) { return !p.featured; }));
     picks = picks.slice(0, 6);
@@ -132,7 +135,7 @@
     picks.forEach(function (p) {
       var li = document.createElement('li');
       var a = document.createElement('a');
-      a.href = 'gallery.html#past';
+      a.href = album === 'now' ? 'gallery.html#2026' : 'gallery.html#past';
       var img = document.createElement('img');
       img.src = thumbSrc(p);
       img.alt = localName(p.alt) || localName(p.caption);
@@ -676,7 +679,8 @@
 
     initLightbox();
     galleryAlbum = initialAlbum();
-    window.addEventListener('hashchange', function () { galleryAlbum = initialAlbum(); galleryFilter = 'all'; renderGallery(); });
+    galleryFilter = initialFilter();
+    window.addEventListener('hashchange', function () { galleryAlbum = initialAlbum(); galleryFilter = initialFilter(); renderGallery(); });
     applyLang(initialLang());
     startCountdown();
     startSnow();
