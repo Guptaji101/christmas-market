@@ -78,7 +78,7 @@
     });
 
     var onGallery = document.body.getAttribute('data-page') === 'gallery';
-    document.title = t(onGallery ? 'gallery.metaTitle' : 'meta.title');
+    document.title = t(onGallery ? galleryKey('metaTitle') : 'meta.title');
     var desc = $('meta[name="description"]');
     if (desc) desc.setAttribute('content', t(onGallery ? 'gallery.metaDescription' : 'meta.description'));
 
@@ -99,6 +99,8 @@
   }
 
   /* ---------- Past markets: home-page strip + gallery page ---------- */
+  var NEW_YEAR = 2026;         // photos from this year get their own button; older ones share the other
+  var galleryAlbum = '';       // 'now' or 'past'
   var galleryFilter = 'all';
   var galleryShown = [];       // photos currently visible in the grid, in order
   var lightboxIndex = 0;
@@ -106,13 +108,23 @@
   var lightboxReturnFocus = null;
 
   function galleryItems() { return (SITE.gallery || []).filter(function (p) { return p && p.file; }); }
+  function albumItems(album) {
+    return galleryItems().filter(function (p) { return (p.year >= NEW_YEAR) === (album === 'now'); });
+  }
+  // The 2026 texts live in gallery.now, the 2022 – 2025 ones directly in gallery.
+  function galleryKey(name) { return galleryAlbum === 'now' ? 'gallery.now.' + name : 'gallery.' + name; }
+  function initialAlbum() {
+    if (location.hash === '#2026') return 'now';
+    if (location.hash === '#past') return 'past';
+    return albumItems('now').length ? 'now' : 'past';
+  }
   function thumbSrc(p) { return 'gallery/thumbs/' + p.file + '.webp'; }
   function fullSrc(p) { return 'gallery/' + p.file + '.webp'; }
 
   function renderPastStrip() {
     var strip = $('[data-past-strip]');
     if (!strip) return;
-    var items = galleryItems();
+    var items = albumItems('past');
     var picks = items.filter(function (p) { return p.featured; });
     if (picks.length < 6) picks = picks.concat(items.filter(function (p) { return !p.featured; }));
     picks = picks.slice(0, 6);
@@ -120,7 +132,7 @@
     picks.forEach(function (p) {
       var li = document.createElement('li');
       var a = document.createElement('a');
-      a.href = 'gallery.html';
+      a.href = 'gallery.html#past';
       var img = document.createElement('img');
       img.src = thumbSrc(p);
       img.alt = localName(p.alt) || localName(p.caption);
@@ -137,8 +149,15 @@
   function renderGallery() {
     var grid = $('[data-gallery]');
     if (!grid) return;
-    var items = galleryItems();
-    galleryShown = items.filter(function (p) { return galleryFilter === 'all' || p.category === galleryFilter; });
+    ['kicker', 'title', 'intro'].forEach(function (name) {
+      var el = $('[data-gallery-' + name + ']');
+      if (el) { el.setAttribute('data-i18n', galleryKey(name)); el.textContent = t(galleryKey(name)); }
+    });
+    document.title = t(galleryKey('metaTitle'));
+    $all('[data-album]').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-album') === galleryAlbum ? 'true' : 'false');
+    });
+    galleryShown = albumItems(galleryAlbum).filter(function (p) { return galleryFilter === 'all' || p.category === galleryFilter; });
     grid.textContent = '';
     galleryShown.forEach(function (p, i) {
       var li = document.createElement('li');
@@ -162,6 +181,13 @@
     $all('[data-filter]').forEach(function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-filter') === galleryFilter ? 'true' : 'false');
     });
+  }
+
+  function setAlbum(name) {
+    galleryAlbum = name;
+    galleryFilter = 'all';
+    try { history.replaceState(null, '', name === 'now' ? '#2026' : '#past'); } catch (e) { /* ignore */ }
+    renderGallery();
   }
 
   function setFilter(name) {
@@ -589,6 +615,8 @@
       if (stamp) { toggleStamp(stamp); return; }
       var photo = e.target.closest('[data-photo]');
       if (photo) { openLightbox(parseInt(photo.getAttribute('data-photo'), 10), photo); return; }
+      var album = e.target.closest('[data-album]');
+      if (album) { setAlbum(album.getAttribute('data-album')); return; }
       var filter = e.target.closest('[data-filter]');
       if (filter) { setFilter(filter.getAttribute('data-filter')); return; }
       if (e.target.closest('[data-lb-close]')) { closeLightbox(); return; }
@@ -604,6 +632,8 @@
     });
 
     initLightbox();
+    galleryAlbum = initialAlbum();
+    window.addEventListener('hashchange', function () { galleryAlbum = initialAlbum(); galleryFilter = 'all'; renderGallery(); });
     applyLang(initialLang());
     startCountdown();
     startSnow();

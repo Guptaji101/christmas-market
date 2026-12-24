@@ -485,6 +485,16 @@ html[lang="ne"] .menu-heading { line-height: 1.5; }
 .gallery-hero .lead { margin-bottom: 0; }
 
 .gallery-section { background: var(--cream); color: var(--ink); }
+.years { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 480px; margin-bottom: 18px; }
+.year-btn {
+  appearance: none; min-height: 60px; padding: 8px 12px; border-radius: 16px; cursor: pointer;
+  border: 2px solid var(--ink); background: #FFFFFF; color: var(--ink); box-shadow: 4px 4px 0 var(--ink);
+  font-family: var(--font-body); font-size: 20px; font-weight: 800; line-height: 1.2; white-space: nowrap;
+  transition: background-color .2s var(--ease), color .2s var(--ease), transform .15s var(--ease);
+}
+.year-btn:hover { background: #FFF1D6; }
+.year-btn:active { transform: translate(2px, 2px); }
+.year-btn[aria-pressed="true"] { background: var(--red); color: #FFFFFF; }
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
 .chip {
   appearance: none; min-height: 44px; padding: 0 18px; border-radius: 999px; cursor: pointer;

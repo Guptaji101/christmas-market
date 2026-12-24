@@ -126,5 +126,419 @@
   {
     "src": "album2/20251127-133504.jpg",
     "name": "packed-snowflake-cookie"
+  },
+  {
+    "src": "2026/22-IMG_7002.heic",
+    "name": "team-on-stage-2026"
+  },
+  {
+    "src": "2026/56-IMG_7307.jpg",
+    "name": "crochet-snowman-2026"
+  },
+  {
+    "src": "2026/02-_talkf_dJMcbkPFsDX_S6S5F.jpg",
+    "name": "goodie-bags-2026",
+    "hide": [
+      [
+        [
+          0.9772,
+          0.73
+        ],
+        [
+          1.0,
+          0.73
+        ],
+        [
+          1.0,
+          0.898
+        ],
+        [
+          0.9772,
+          0.898
+        ]
+      ],
+      [
+        [
+          0.472,
+          0.958
+        ],
+        [
+          0.562,
+          0.958
+        ],
+        [
+          0.562,
+          1.0
+        ],
+        [
+          0.472,
+          1.0
+        ]
+      ]
+    ]
+  },
+  {
+    "src": "2026/19-IMG_7001.heic",
+    "name": "wish-tree-screen-2026"
+  },
+  {
+    "src": "2026/48-IMG_7298.jpg",
+    "name": "festive-friends-2026"
+  },
+  {
+    "src": "2026/36-IMG_7287.jpg",
+    "name": "crochet-table-2026"
+  },
+  {
+    "src": "2026/57-IMG_7308.jpg",
+    "name": "sweets-stand-2026",
+    "hide": [
+      [
+        [
+          0.3426,
+          0.907
+        ],
+        [
+          0.4144,
+          0.928
+        ],
+        [
+          0.412,
+          1.0
+        ],
+        [
+          0.338,
+          1.0
+        ]
+      ]
+    ]
+  },
+  {
+    "src": "2026/17-IMG_6998.heic",
+    "name": "merry-christmas-door-2026"
+  },
+  {
+    "src": "2026/65-IMG_7333.jpg",
+    "name": "busy-hall-2026"
+  },
+  {
+    "src": "2026/45-IMG_7295.jpg",
+    "name": "bead-bracelets-2026"
+  },
+  {
+    "src": "2026/01-_talkf_dJMcbkPFsAH_4JKoo.jpg",
+    "name": "treats-for-visitors-2026",
+    "hide": [
+      [
+        [
+          0.36,
+          0.86
+        ],
+        [
+          0.4324,
+          0.86
+        ],
+        [
+          0.4324,
+          0.944
+        ],
+        [
+          0.36,
+          0.944
+        ]
+      ]
+    ]
+  },
+  {
+    "src": "2026/49-IMG_7299.jpg",
+    "name": "sunflower-clips-2026"
+  },
+  {
+    "src": "2026/61-IMG_7313.jpg",
+    "name": "photo-booth-visitors-2026"
+  },
+  {
+    "src": "2026/29-IMG_7136.jpg",
+    "name": "photo-printing-smile-2026"
+  },
+  {
+    "src": "2026/58-IMG_7309.jpg",
+    "name": "pipe-cleaner-crafts-2026",
+    "hide": [
+      [
+        [
+          0.8568,
+          0.5475
+        ],
+        [
+          0.925,
+          0.5525
+        ],
+        [
+          0.935,
+          0.5675
+        ],
+        [
+          0.8825,
+          0.6575
+        ],
+        [
+          0.8625,
+          0.64
+        ],
+        [
+          0.85,
+          0.623
+        ],
+        [
+          0.8105,
+          0.6072
+        ]
+      ]
+    ]
+  },
+  {
+    "src": "2026/46-IMG_7296.jpg",
+    "name": "crochet-shoppers-2026"
+  },
+  {
+    "src": "2026/03-_talkf_dJMcbmmpWBN_V1dLU.jpg",
+    "name": "picking-treats-2026",
+    "hide": [
+      [
+        [
+          0.9145,
+          0.94
+        ],
+        [
+          1.0,
+          0.949
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          0.9145,
+          1.0
+        ]
+      ]
+    ]
+  },
+  {
+    "src": "2026/04-_talkf_dJMcbmmpWzT_0ko3M.jpg",
+    "name": "under-the-wish-tree-2026",
+    "hide": [
+      [
+        [
+          0.685,
+          0.0
+        ],
+        [
+          0.82,
+          0.0
+        ],
+        [
+          0.82,
+          0.0367
+        ],
+        [
+          0.685,
+          0.0367
+        ]
+      ]
+    ]
+  },
+  {
+    "src": "2026/59-IMG_7311.jpg",
+    "name": "craft-corner-2026",
+    "hide": [
+      [
+        [
+          0.6472,
+          0.8234
+        ],
+        [
+          0.8092,
+          0.804
+        ],
+        [
+          0.8508,
+          0.822
+        ],
+        [
+          0.854,
+          0.836
+        ],
+        [
+          0.68,
+          0.86
+        ],
+        [
+          0.6472,
+          0.84
+        ]
+      ]
+    ]
+  },
+  {
+    "src": "2026/38-IMG_7288.jpg",
+    "name": "choosing-crochet-2026"
+  },
+  {
+    "src": "2026/35-IMG_7286.jpg",
+    "name": "snack-corner-2026"
+  },
+  {
+    "src": "2026/60-IMG_7312.jpg",
+    "name": "crochet-close-look-2026"
+  },
+  {
+    "src": "2026/30-IMG_7137.jpg",
+    "name": "photo-printing-peace-2026"
+  },
+  {
+    "src": "2026/18-IMG_6999.heic",
+    "name": "price-menu-poster-2026"
+  },
+  {
+    "src": "2026/31-IMG_7139.jpg",
+    "name": "photo-printing-helper-2026"
+  },
+  {
+    "src": "2026/32-IMG_7140.jpg",
+    "name": "photo-printing-work-2026"
+  },
+  {
+    "src": "2026/23-IMG_7006.heic",
+    "name": "santa-with-team-2026"
+  },
+  {
+    "src": "2026/55-IMG_7305.jpg",
+    "name": "santa-gift-smiles-2026"
+  },
+  {
+    "src": "2026/64-IMG_7320.jpg",
+    "name": "santa-big-laugh-2026"
+  },
+  {
+    "src": "2026/62-IMG_7315.jpg",
+    "name": "santa-by-the-tree-2026"
+  },
+  {
+    "src": "2026/51-IMG_7301.jpg",
+    "name": "santa-group-photo-2026"
+  },
+  {
+    "src": "2026/47-IMG_7297.jpg",
+    "name": "santa-bunny-ears-2026"
+  },
+  {
+    "src": "2026/40-IMG_7290.jpg",
+    "name": "santa-heart-hands-2026"
+  },
+  {
+    "src": "2026/13-IMG_6955.heic",
+    "name": "santa-shared-heart-2026"
+  },
+  {
+    "src": "2026/26-IMG_7021.heic",
+    "name": "santa-cool-pose-2026"
+  },
+  {
+    "src": "2026/05-IMG_0734.heic",
+    "name": "santa-and-friends-2026"
+  },
+  {
+    "src": "2026/28-IMG_7031.heic",
+    "name": "santa-selfie-2026"
+  },
+  {
+    "src": "2026/52-IMG_7302.jpg",
+    "name": "santa-heart-above-2026"
+  },
+  {
+    "src": "2026/63-IMG_7319.jpg",
+    "name": "santa-thumbs-up-2026"
+  },
+  {
+    "src": "2026/53-IMG_7303.jpg",
+    "name": "santa-trio-2026"
+  },
+  {
+    "src": "2026/07-IMG_5658.heic",
+    "name": "santa-crew-2026"
+  },
+  {
+    "src": "2026/54-IMG_7304.jpg",
+    "name": "santa-arm-in-arm-2026"
+  },
+  {
+    "src": "2026/11-IMG_6948.heic",
+    "name": "santa-four-friends-2026"
+  },
+  {
+    "src": "2026/44-IMG_7294.jpg",
+    "name": "santa-warm-hug-2026"
+  },
+  {
+    "src": "2026/42-IMG_7292.jpg",
+    "name": "santa-candy-canes-2026"
+  },
+  {
+    "src": "2026/15-IMG_6966.heic",
+    "name": "santa-victory-2026"
+  },
+  {
+    "src": "2026/50-IMG_7300.jpg",
+    "name": "santa-sunglasses-2026"
+  },
+  {
+    "src": "2026/12-IMG_6952.heic",
+    "name": "santa-meet-2026"
+  },
+  {
+    "src": "2026/43-IMG_7293.jpg",
+    "name": "santa-hello-2026"
+  },
+  {
+    "src": "2026/39-IMG_7289.jpg",
+    "name": "santa-good-job-2026"
+  },
+  {
+    "src": "2026/24-IMG_7014.heic",
+    "name": "santa-rock-on-2026"
+  },
+  {
+    "src": "2026/41-IMG_7291.jpg",
+    "name": "santa-candy-2026"
+  },
+  {
+    "src": "2026/14-IMG_6957.heic",
+    "name": "santa-cuddle-2026"
+  },
+  {
+    "src": "2026/25-IMG_7017.heic",
+    "name": "santa-this-one-2026"
+  },
+  {
+    "src": "2026/08-IMG_6937.heic",
+    "name": "santa-side-by-side-2026"
+  },
+  {
+    "src": "2026/06-IMG_2694.heic",
+    "name": "santa-red-stocking-2026"
+  },
+  {
+    "src": "2026/16-IMG_6967.heic",
+    "name": "santa-victory-again-2026"
+  },
+  {
+    "src": "2026/10-IMG_6938.heic",
+    "name": "santa-snuggle-2026"
+  },
+  {
+    "src": "2026/27-IMG_7022.heic",
+    "name": "santa-cool-pose-again-2026"
   }
 ]
